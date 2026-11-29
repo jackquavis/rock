@@ -120,43 +120,42 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 18px 0;
-      margin-bottom: 20px;
+      padding: 12px 0;
+      margin-bottom: 14px;
       border-bottom: 1px solid var(--border-color);
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 12px;
     }
 
     .navbar-brand {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 10px;
     }
 
     .navbar-logo {
-      width: 38px;
-      height: 38px;
+      width: 32px;
+      height: 32px;
       object-fit: contain;
     }
 
     .navbar-title-group h1 {
-      font-size: 1.3rem;
+      font-size: 1.15rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .navbar-subtitle {
-      font-size: 0.8rem;
-      color: var(--text-muted);
+      display: none;
     }
 
     .navbar-actions {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
@@ -185,8 +184,8 @@
        ========================================== */
     .nav-tabs {
       display: flex;
-      gap: 8px;
-      margin-bottom: 20px;
+      gap: 6px;
+      margin-bottom: 14px;
       border-bottom: 1px solid var(--border-color);
       padding-bottom: 8px;
       flex-wrap: wrap;
@@ -196,14 +195,14 @@
       background: var(--bg-elevated);
       border: 1px solid var(--border-color);
       color: var(--text-secondary);
-      padding: 10px 18px;
+      padding: 8px 14px;
       border-radius: var(--radius-sm);
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       transition: all 0.15s ease;
       user-select: none;
     }
@@ -228,8 +227,8 @@
       background: var(--card-bg);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-md);
-      padding: 16px 18px;
-      margin-bottom: 16px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
       box-shadow: var(--shadow-sm);
     }
 
@@ -713,7 +712,7 @@
     }
 
     th, td {
-      padding: 13px 16px;
+      padding: 10px 14px;
       border-bottom: 1px solid var(--border-subtle);
       vertical-align: middle;
     }
@@ -727,6 +726,31 @@
       letter-spacing: 0.05em;
       white-space: nowrap;
       user-select: none;
+    }
+
+    th.sortable-th {
+      cursor: pointer;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    th.sortable-th:hover {
+      color: var(--text-light);
+      background: #1d1d24;
+    }
+
+    th.sortable-th.sort-active {
+      color: var(--gold-star);
+    }
+
+    .sort-arrow {
+      font-size: 0.72rem;
+      margin-left: 4px;
+      opacity: 0.7;
+    }
+
+    th.sortable-th.sort-active .sort-arrow {
+      opacity: 1;
+      color: var(--gold-star);
     }
 
     th.col-action, td.col-action {
@@ -750,34 +774,35 @@
     .athlete-name-group {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .athlete-name {
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--text-light);
     }
 
     .btn-info-icon {
-      height: 24px;
-      padding: 0 7px;
-      border-radius: 4px;
-      background: var(--bg-elevated);
+      height: 22px;
+      width: 22px;
+      padding: 0;
+      border-radius: 50%;
+      background: transparent;
       border: 1px solid var(--border-color);
-      color: var(--text-secondary);
+      color: var(--text-muted);
       font-size: 0.72rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      justify-content: center;
       transition: all 0.15s ease;
     }
     .btn-info-icon:hover {
       background: var(--card-hover);
       color: #fff;
-      border-color: #555566;
+      border-color: #666678;
     }
 
     /* Badges */
@@ -1001,11 +1026,11 @@
 
     /* Setting Team Badge */
     .badge-setter {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       color: #ce93d8;
-      background: rgba(206, 147, 216, 0.16);
-      border: 1px solid rgba(206, 147, 216, 0.45);
-      padding: 2px 7px;
+      background: rgba(206, 147, 216, 0.14);
+      border: 1px solid rgba(206, 147, 216, 0.35);
+      padding: 1px 6px;
       border-radius: 999px;
       font-weight: 700;
       display: inline-flex;
@@ -1014,15 +1039,57 @@
       letter-spacing: 0.02em;
     }
 
+    /* Setters Sort Header Bar */
+    .setter-sort-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #16161b;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      margin-bottom: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .setter-sort-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font: inherit;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      transition: all 0.15s ease;
+    }
+
+    .setter-sort-btn:hover {
+      color: var(--text-light);
+      background: #23232c;
+    }
+
+    .setter-sort-btn.sort-active {
+      color: var(--gold-star);
+    }
+
     /* Setters Tab & Calendar Graphic */
     .setter-card {
       background: var(--card-bg);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-md);
-      padding: 18px 20px;
+      padding: 12px 16px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 10px;
       transition: border-color 0.2s ease;
     }
 
@@ -1035,22 +1102,22 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
 
     .weeks-calendar-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(138px, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+      gap: 6px;
     }
 
     .week-tile {
       border-radius: var(--radius-sm);
-      padding: 8px 10px;
+      padding: 6px 8px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 2px;
       transition: all 0.15s ease;
       user-select: none;
       border: 1px solid transparent;
@@ -1511,26 +1578,20 @@
           <div class="filter-field">
             <label for="practiceDatePicker">Practice Date</label>
             <div class="date-input-group">
-              <div class="custom-date-field-group" style="width: 145px;">
-                <input type="text" id="practiceDatePicker" class="custom-date-input" readonly placeholder="YYYY-MM-DD" style="height: 38px;" />
+              <button type="button" id="btnPrevFriSun" class="btn btn-outline" style="height: 36px; padding: 0 10px;" title="Previous Friday or Sunday">‹</button>
+              <div class="custom-date-field-group" style="width: 138px;">
+                <input type="text" id="practiceDatePicker" class="custom-date-input" readonly placeholder="YYYY-MM-DD" style="height: 36px;" />
                 <button type="button" class="btn-cal-icon" data-for="practiceDatePicker" title="Open Calendar">📅</button>
               </div>
-              <button type="button" id="btnPrevFriSun" class="btn btn-outline" style="height: 38px; padding: 0 10px;" title="Jump to previous Friday or Sunday">
-                ‹ Last Fri/Sun
-              </button>
-              <button type="button" id="btnJumpToday" class="btn btn-outline" style="height: 38px; padding: 0 10px;" title="Jump to Today">
-                Today
-              </button>
-              <button type="button" id="btnNextFriSun" class="btn btn-outline" style="height: 38px; padding: 0 10px;" title="Jump to next Friday or Sunday">
-                Next Fri/Sun ›
-              </button>
+              <button type="button" id="btnNextFriSun" class="btn btn-outline" style="height: 36px; padding: 0 10px;" title="Next Friday or Sunday">›</button>
+              <button type="button" id="btnJumpToday" class="btn btn-outline" style="height: 36px; padding: 0 10px;" title="Jump to Today">Today</button>
             </div>
           </div>
 
           <!-- Team Filter -->
-          <div class="filter-field" style="min-width: 140px;">
+          <div class="filter-field" style="min-width: 130px;">
             <label for="dailyTeamFilter">Team</label>
-            <select id="dailyTeamFilter" style="height: 38px;">
+            <select id="dailyTeamFilter" style="height: 36px;">
               <option value="ALL">All Teams</option>
               <option value="Comp Team">Comp Team</option>
               <option value="Rec Team">Rec Team</option>
@@ -1540,39 +1601,39 @@
 
           <!-- Search Member -->
           <div class="filter-field">
-            <label for="dailySearchInput">Search Athlete</label>
-            <div class="search-wrapper">
+            <label for="dailySearchInput">Search</label>
+            <div class="search-wrapper" style="min-width: 180px;">
               <span class="search-icon">⌕</span>
-              <input type="text" id="dailySearchInput" placeholder="Filter by name..." style="height: 38px;" />
+              <input type="text" id="dailySearchInput" placeholder="Filter by name..." style="height: 36px;" />
               <button type="button" id="clearDailySearchBtn" class="clear-search-btn hidden" title="Clear">✕</button>
             </div>
           </div>
 
           <!-- Batch Action Buttons -->
           <div class="filter-actions-group">
-            <button type="button" id="btnExcuseAllCompModal" class="btn btn-outline" style="height: 38px;" title="Excuse all comp team members for this practice day">
-              🛡️ Excuse All Comp
+            <button type="button" id="btnExcuseAllCompModal" class="btn btn-outline btn-sm" style="height: 36px;" title="Excuse all comp team members for this practice day">
+              🛡️ Excuse Comp
             </button>
-            <button type="button" id="btnTripCheckInModal" class="btn btn-outline" style="height: 38px;" title="Check everyone in for this trip / practice date">
-              🚐 Trip Check-In (All In)
+            <button type="button" id="btnTripCheckInModal" class="btn btn-outline btn-sm" style="height: 36px;" title="Check everyone in for this trip / practice date">
+              🚐 Trip All-In
             </button>
-            <button type="button" id="btnAddMemberBtn" class="btn btn-outline" style="height: 38px;" title="Add new athlete to roster">
-              + Add Member
+            <button type="button" id="btnAddMemberBtn" class="btn btn-outline btn-sm" style="height: 36px;" title="Add new athlete to roster">
+              + Member
             </button>
-            <button type="button" id="btnRefreshDaily" class="btn btn-scarlet" style="height: 38px;" title="Reload from database">
-              ⟳ Refresh
+            <button type="button" id="btnRefreshDaily" class="btn btn-scarlet btn-sm" style="height: 36px; padding: 0 12px;" title="Reload from database">
+              ⟳
             </button>
           </div>
         </div>
       </section>
 
       <!-- Practice Info Banner -->
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding: 0 4px; flex-wrap: wrap; gap: 8px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding: 0 4px; flex-wrap: wrap; gap: 8px;">
         <div>
-          <span style="font-weight: 700; font-size: 1.05rem; color: var(--text-light);" id="dailyPracticeDayTitle">Team Practice</span>
-          <span style="color: var(--text-muted); font-size: 0.85rem; margin-left: 8px;" id="dailyPracticeDateFormatted">Loading date...</span>
+          <span style="font-weight: 700; font-size: 1rem; color: var(--text-light);" id="dailyPracticeDayTitle">Team Practice</span>
+          <span style="color: var(--text-muted); font-size: 0.82rem; margin-left: 8px;" id="dailyPracticeDateFormatted">Loading date...</span>
         </div>
-        <div style="font-size: 0.85rem; color: var(--text-muted);" id="dailyAttendanceCountSummary">
+        <div style="font-size: 0.82rem; color: var(--text-muted);" id="dailyAttendanceCountSummary">
           0 Present · 0 Excused · 0 Absent
         </div>
       </div>
@@ -1582,16 +1643,17 @@
         <table>
           <thead>
             <tr>
-              <th style="width: 120px;">Team</th>
-              <th>Athlete</th>
+              <th style="width: 110px;">Team</th>
+              <th class="sortable-th sort-active" id="thDailyAthlete" title="Sort by Athlete Name">Athlete <span class="sort-arrow" id="arrowDailyAthlete">▲</span></th>
+              <th class="sortable-th" id="thDailyMissed" style="text-align: center; width: 120px;" title="Click to sort by Missed Practices">Missed <span class="sort-arrow" id="arrowDailyMissed">↕</span></th>
               <th>Status</th>
-              <th>Check-In Action</th>
-              <th class="col-action">Excuse Action</th>
+              <th>Check-In</th>
+              <th class="col-action">Excuse</th>
             </tr>
           </thead>
           <tbody id="dailyTableBody">
             <tr>
-              <td colspan="5" class="empty-state">Loading attendance records...</td>
+              <td colspan="6" class="empty-state">Loading attendance records...</td>
             </tr>
           </tbody>
         </table>
@@ -1607,53 +1669,53 @@
         <div class="filters-row">
           <!-- Date Range Pickers -->
           <div class="filter-field">
-            <label for="rangeStartDate">From Date</label>
-            <div class="custom-date-field-group" style="width: 140px;">
-              <input type="text" id="rangeStartDate" class="custom-date-input" readonly placeholder="YYYY-MM-DD" style="height: 38px;" />
+            <label for="rangeStartDate">From</label>
+            <div class="custom-date-field-group" style="width: 132px;">
+              <input type="text" id="rangeStartDate" class="custom-date-input" readonly placeholder="YYYY-MM-DD" style="height: 36px;" />
               <button type="button" class="btn-cal-icon" data-for="rangeStartDate" title="Open Calendar">📅</button>
             </div>
           </div>
 
           <div class="filter-field">
-            <label for="rangeEndDate">To Date</label>
-            <div class="custom-date-field-group" style="width: 140px;">
-              <input type="text" id="rangeEndDate" class="custom-date-input" readonly placeholder="YYYY-MM-DD" style="height: 38px;" />
+            <label for="rangeEndDate">To</label>
+            <div class="custom-date-field-group" style="width: 132px;">
+              <input type="text" id="rangeEndDate" class="custom-date-input" readonly placeholder="YYYY-MM-DD" style="height: 36px;" />
               <button type="button" class="btn-cal-icon" data-for="rangeEndDate" title="Open Calendar">📅</button>
             </div>
           </div>
 
           <!-- Team Selector Pills -->
           <div class="filter-field">
-            <label>Filter Team</label>
+            <label>Team</label>
             <div class="pill-selector">
-              <button type="button" class="pill-btn active comp" id="pillTeamComp" data-team="Comp Team">Comp Team</button>
-              <button type="button" class="pill-btn" id="pillTeamRec" data-team="Rec Team">Rec Team</button>
-              <button type="button" class="pill-btn" id="pillTeamSetter" data-team="Setting Team">Setting Team</button>
-              <button type="button" class="pill-btn" id="pillTeamAll" data-team="ALL">All Teams</button>
+              <button type="button" class="pill-btn active comp" id="pillTeamComp" data-team="Comp Team">Comp</button>
+              <button type="button" class="pill-btn" id="pillTeamRec" data-team="Rec Team">Rec</button>
+              <button type="button" class="pill-btn" id="pillTeamSetter" data-team="Setting Team">Setters</button>
+              <button type="button" class="pill-btn" id="pillTeamAll" data-team="ALL">All</button>
             </div>
           </div>
 
           <!-- Fridays & Sundays Only Checkbox -->
-          <div class="filter-field" style="justify-content: flex-end; padding-bottom: 8px;">
-            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; margin: 0;">
-              <input type="checkbox" id="checkFriSunOnly" checked style="width: 18px; height: 18px; accent-color: var(--scarlet);" />
-              <span style="font-size: 0.85rem; color: var(--text-light); font-weight: 500;">Fridays & Sundays Only</span>
+          <div class="filter-field" style="justify-content: flex-end; padding-bottom: 7px;">
+            <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; margin: 0;">
+              <input type="checkbox" id="checkFriSunOnly" checked style="width: 16px; height: 16px; accent-color: var(--scarlet);" />
+              <span style="font-size: 0.82rem; color: var(--text-light); font-weight: 500;">Fri/Sun Only</span>
             </label>
           </div>
 
           <!-- Search -->
           <div class="filter-field">
-            <label for="trackerSearchInput">Search Athlete</label>
-            <div class="search-wrapper">
+            <label for="trackerSearchInput">Search</label>
+            <div class="search-wrapper" style="min-width: 170px;">
               <span class="search-icon">⌕</span>
-              <input type="text" id="trackerSearchInput" placeholder="Search..." style="height: 38px;" />
+              <input type="text" id="trackerSearchInput" placeholder="Search..." style="height: 36px;" />
               <button type="button" id="clearTrackerSearchBtn" class="clear-search-btn hidden" title="Clear">✕</button>
             </div>
           </div>
 
           <!-- Export CSV Button in Toolbar -->
           <div class="filter-field" style="margin-left: auto;">
-            <button type="button" id="btnExportTrackerCSV" class="btn btn-outline" style="height: 38px;">
+            <button type="button" id="btnExportTrackerCSV" class="btn btn-outline btn-sm" style="height: 36px;">
               📥 Export CSV
             </button>
           </div>
@@ -1661,8 +1723,8 @@
       </section>
 
       <!-- Meta Bar for Tracker -->
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding: 0 4px; flex-wrap: wrap; gap: 8px;">
-        <span style="font-size: 0.85rem; color: var(--text-muted);" id="trackerMetaText">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding: 0 4px; flex-wrap: wrap; gap: 8px;">
+        <span style="font-size: 0.82rem; color: var(--text-muted);" id="trackerMetaText">
           Analyzing practice sessions...
         </span>
         <div style="font-size: 0.8rem; color: var(--text-muted);" id="trackerPracticesListSummary">
@@ -1675,11 +1737,11 @@
         <table>
           <thead>
             <tr>
-              <th style="width: 120px;">Team</th>
-              <th>Athlete</th>
-              <th style="text-align: center; width: 140px;">Missed Practices</th>
-              <th style="text-align: center; width: 140px;">Attendance Points</th>
-              <th style="text-align: center; width: 110px;">Excused</th>
+              <th style="width: 110px;">Team</th>
+              <th class="sortable-th" id="thTrackerAthlete" title="Click to sort by Athlete Name">Athlete <span class="sort-arrow" id="arrowTrackerAthlete">↕</span></th>
+              <th class="sortable-th" id="thTrackerMissed" style="text-align: center; width: 150px;" title="Click to sort by Missed Practices">Missed Practices <span class="sort-arrow" id="arrowTrackerMissed">↕</span></th>
+              <th class="sortable-th sort-active" id="thTrackerPoints" style="text-align: center; width: 150px;" title="Click to sort by Attendance Points">Attendance Points <span class="sort-arrow" id="arrowTrackerPoints">▼</span></th>
+              <th class="sortable-th" id="thTrackerExcused" style="text-align: center; width: 110px;" title="Click to sort by Excused Absences">Excused <span class="sort-arrow" id="arrowTrackerExcused">↕</span></th>
               <th class="col-action" style="width: 90px;">Adjust</th>
             </tr>
           </thead>
@@ -1698,91 +1760,99 @@
     <div id="tabSettersView" class="hidden">
       <!-- Toolbar Section -->
       <section class="toolbar-section">
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
-          <div>
-            <h2 style="font-size: 1.25rem; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 8px;">
-              🧗 Setting Team Attendance & Calendar
-            </h2>
-            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 3px;">
-              Setting team members receive 1 excused absence per week. Weeks are color-coded: <span style="color: var(--active-green-text); font-weight: 700;">Green (0 Absent)</span>, <span style="color: #ffd54f; font-weight: 700;">Yellow (1 Absent · Excusable)</span>, and <span style="color: var(--danger-red-text); font-weight: 700;">Red (2 Absent)</span>. Click any week to excuse with one click.
-            </p>
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
+          <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+            <h2 style="font-size: 1.05rem; font-weight: 700; color: #fff;">🧗 Setting Team</h2>
+            <div style="display: flex; gap: 10px; font-size: 0.76rem; color: var(--text-muted); align-items: center;">
+              <span><span style="color: var(--active-green-text);">●</span> 0 Absent</span>
+              <span><span style="color: #ffd54f;">●</span> 1 Absent (Excusable)</span>
+              <span><span style="color: var(--danger-red-text);">●</span> 2+ Absent</span>
+            </div>
           </div>
 
-          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <button type="button" id="btnOpenRosterSettingsFromSetters" class="btn btn-outline" style="height: 38px;">
-              ⚙️ Manage Setters & Roster
+          <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+            <button type="button" id="btnOpenRosterSettingsFromSetters" class="btn btn-outline btn-sm" style="height: 34px;">
+              ⚙️ Roster
             </button>
-            <button type="button" id="btnRefreshSetters" class="btn btn-scarlet" style="height: 38px;">
-              ⟳ Refresh
+            <button type="button" id="btnRefreshSetters" class="btn btn-scarlet btn-sm" style="height: 34px; padding: 0 12px;" title="Refresh">
+              ⟳
             </button>
           </div>
         </div>
 
-        <!-- Date Range Filter Row (Carries over & syncs with Tracker) -->
-        <div class="filters-row" style="margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border-color); display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end;">
+        <!-- Compact Filters Row -->
+        <div class="filters-row" style="gap: 10px;">
           <div class="filter-field">
-            <label for="settersStartDate">From Date</label>
-            <div class="custom-date-field-group" style="width: 140px;">
-              <input type="text" id="settersStartDate" class="custom-date-input" readonly placeholder="YYYY-MM-DD" style="height: 38px;" />
+            <label for="settersStartDate">From</label>
+            <div class="custom-date-field-group" style="width: 132px;">
+              <input type="text" id="settersStartDate" class="custom-date-input" readonly placeholder="YYYY-MM-DD" style="height: 36px;" />
               <button type="button" class="btn-cal-icon" data-for="settersStartDate" title="Open Calendar">📅</button>
             </div>
           </div>
 
           <div class="filter-field">
-            <label for="settersEndDate">To Date</label>
-            <div class="custom-date-field-group" style="width: 140px;">
-              <input type="text" id="settersEndDate" class="custom-date-input" readonly placeholder="YYYY-MM-DD" style="height: 38px;" />
+            <label for="settersEndDate">To</label>
+            <div class="custom-date-field-group" style="width: 132px;">
+              <input type="text" id="settersEndDate" class="custom-date-input" readonly placeholder="YYYY-MM-DD" style="height: 36px;" />
               <button type="button" class="btn-cal-icon" data-for="settersEndDate" title="Open Calendar">📅</button>
             </div>
           </div>
 
           <!-- Team Filter (Defaults to Comp Team) -->
           <div class="filter-field">
-            <label>Filter Team (Default: Comp)</label>
+            <label>Team</label>
             <div class="pill-selector">
-              <button type="button" class="pill-btn active comp" id="pillSetterTeamComp" data-setter-team="Comp Team">Comp Team</button>
-              <button type="button" class="pill-btn" id="pillSetterTeamAll" data-setter-team="ALL">All Setters</button>
-              <button type="button" class="pill-btn" id="pillSetterTeamRec" data-setter-team="Rec Team">Rec Team</button>
+              <button type="button" class="pill-btn active comp" id="pillSetterTeamComp" data-setter-team="Comp Team">Comp</button>
+              <button type="button" class="pill-btn" id="pillSetterTeamAll" data-setter-team="ALL">All</button>
+              <button type="button" class="pill-btn" id="pillSetterTeamRec" data-setter-team="Rec Team">Rec</button>
+            </div>
+          </div>
+
+          <!-- Status Filter -->
+          <div class="filter-field">
+            <label>Week Status</label>
+            <div class="pill-selector">
+              <button type="button" class="pill-btn active" id="pillSetterAll" data-setter-status="ALL">All</button>
+              <button type="button" class="pill-btn" id="pillSetterYellow" data-setter-status="YELLOW">⚠️ 1 Absent</button>
+              <button type="button" class="pill-btn" id="pillSetterRed" data-setter-status="RED">❌ 2+</button>
             </div>
           </div>
 
           <!-- Fridays & Sundays Only Checkbox -->
-          <div class="filter-field" style="justify-content: flex-end; padding-bottom: 8px;">
-            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; margin: 0;">
-              <input type="checkbox" id="checkSettersFriSunOnly" checked style="width: 18px; height: 18px; accent-color: var(--scarlet);" />
-              <span style="font-size: 0.85rem; color: var(--text-light); font-weight: 500;">Fridays & Sundays Only</span>
+          <div class="filter-field" style="justify-content: flex-end; padding-bottom: 7px;">
+            <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; margin: 0;">
+              <input type="checkbox" id="checkSettersFriSunOnly" checked style="width: 16px; height: 16px; accent-color: var(--scarlet);" />
+              <span style="font-size: 0.82rem; color: var(--text-light); font-weight: 500;">Fri/Sun Only</span>
             </label>
           </div>
 
-          <div style="font-size: 0.78rem; color: var(--text-muted); padding-bottom: 8px;">
-            ⚡ <em>Synced with Tracker Date Range</em>
-          </div>
-        </div>
-
-        <!-- Filter Sub-bar (Search, Status Filter, Meta Text) -->
-        <div style="display: flex; gap: 12px; margin-top: 14px; flex-wrap: wrap; align-items: center; justify-content: space-between;">
-          <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center; flex: 1;">
-            <div class="search-wrapper" style="max-width: 260px; flex: 1;">
+          <!-- Search -->
+          <div class="filter-field" style="margin-left: auto;">
+            <label for="settersSearchInput">Search</label>
+            <div class="search-wrapper" style="min-width: 170px;">
               <span class="search-icon">⌕</span>
-              <input type="text" id="settersSearchInput" placeholder="Filter setters..." style="height: 38px;" />
+              <input type="text" id="settersSearchInput" placeholder="Filter setters..." style="height: 36px;" />
               <button type="button" id="clearSettersSearchBtn" class="clear-search-btn hidden" title="Clear">✕</button>
             </div>
-
-            <div class="pill-selector">
-              <button type="button" class="pill-btn active" id="pillSetterAll" data-setter-status="ALL">All Statuses</button>
-              <button type="button" class="pill-btn" id="pillSetterYellow" data-setter-status="YELLOW">⚠️ Has 1-Absent Week (Excusable)</button>
-              <button type="button" class="pill-btn" id="pillSetterRed" data-setter-status="RED">❌ Has 2-Absent Week</button>
-            </div>
-          </div>
-
-          <div id="settersDateRangeMeta" style="font-size: 0.82rem; color: var(--gold-star); font-weight: 600;">
-            <!-- Populated dynamically -->
           </div>
         </div>
       </section>
 
+      <!-- Sortable Header Bar & Meta -->
+      <div class="setter-sort-bar">
+        <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+          <button type="button" class="setter-sort-btn sort-active" id="btnSetterSortName" title="Sort alphabetically">
+            Setter <span class="sort-arrow" id="arrowSetterName">▲</span>
+          </button>
+          <span id="settersDateRangeMeta" style="font-size: 0.76rem; color: var(--text-muted); font-weight: 500; text-transform: none; letter-spacing: normal;"></span>
+        </div>
+        <button type="button" class="setter-sort-btn" id="btnSetterSortMissed" title="Click to sort by Missed Practices">
+          Missed Practices <span class="sort-arrow" id="arrowSetterMissed">↕</span>
+        </button>
+      </div>
+
       <!-- Setters Cards List -->
-      <div id="settersGrid" style="display: flex; flex-direction: column; gap: 14px;">
+      <div id="settersGrid" style="display: flex; flex-direction: column; gap: 10px;">
         <div class="empty-state">Loading Setting Team attendance...</div>
       </div>
     </div>
@@ -3073,13 +3143,123 @@
       return Array.from(datesSet).sort();
     }
 
+    // Helper: gets eligible dates in the current shared filter window
+    function getEligibleWindowDates() {
+      const startDate = (document.getElementById("rangeStartDate") && document.getElementById("rangeStartDate").value) || localStorage.getItem("rutgers_att_start_date") || "2026-09-01";
+      const endDate = (document.getElementById("rangeEndDate") && document.getElementById("rangeEndDate").value) || localStorage.getItem("rutgers_att_end_date") || getTodayString();
+      const friSunOnly = document.getElementById("checkFriSunOnly") ? document.getElementById("checkFriSunOnly").checked : true;
+
+      return getAllDates().filter(d => {
+        if (startDate && d < startDate) return false;
+        if (endDate && d > endDate) return false;
+        if (friSunOnly && !isFridayOrSunday(d) && !eventsMap[d]) return false;
+        return true;
+      }).sort();
+    }
+
+    // Shared helper: computes attendance points, missed practices, and excused absences in a date window
+    function computeAthleteWindowStats(nameKey, eligibleDates) {
+      const m = membersMap[nameKey];
+      if (!m) return { attendancePoints: 0, missedPractices: 0, excused: 0, attended: 0, attendedEvents: [], compAllowancesEarned: 0, hasOverride: false };
+
+      let attended = 0;
+      let excused = 0;
+      let rawMissed = 0;
+      let compAllowancesEarned = 0;
+      let attendedEvents = [];
+
+      eligibleDates.forEach(dateStr => {
+        const rec = getAthleteRecordForDate(nameKey, dateStr);
+        const isPresent = Boolean(rec && rec.status === "present");
+        const isExcused = Boolean(rec && rec.status === "excused");
+        const ev = eventsMap[dateStr];
+
+        if (isPresent) {
+          attended++;
+          if (ev) {
+            attendedEvents.push(ev);
+            if (ev.allowsMinusAbsence) compAllowancesEarned++;
+          }
+        } else if (isExcused) {
+          excused++;
+        } else {
+          if (ev) {
+            if (ev.excuseEveryone) {
+              excused++;
+            } else if (!ev.noMissedPenalty) {
+              if (m.team === "Comp Team" || (rec && rec.status === "absent")) rawMissed++;
+            }
+          } else {
+            if (m.team === "Comp Team" || (rec && rec.status === "absent")) rawMissed++;
+          }
+        }
+      });
+
+      let missedPractices = rawMissed;
+      let effectiveExcused = excused;
+      if (compAllowancesEarned > 0 && missedPractices > 0) {
+        const deduction = Math.min(missedPractices, compAllowancesEarned);
+        missedPractices -= deduction;
+        effectiveExcused += deduction;
+      }
+
+      const attendancePoints = m.pointsRewardOverride !== null ? m.pointsRewardOverride : attended;
+      const finalMissed = m.missedOverride !== null ? m.missedOverride : missedPractices;
+
+      return {
+        attendancePoints,
+        missedPractices: finalMissed,
+        excused: effectiveExcused,
+        attended,
+        attendedEvents,
+        compAllowancesEarned,
+        hasOverride: m.pointsRewardOverride !== null || m.missedOverride !== null
+      };
+    }
+
     // ──────────────────────────────────────────────
     // VIEW 1: DAILY PRACTICE LOGIC & RENDER
     // ──────────────────────────────────────────────
+    let dailySortCol = "name"; // "name" | "missed"
+    let dailySortDir = "asc";  // "asc" | "desc"
+
+    function updateDailySortHeaders() {
+      const thAth = document.getElementById("thDailyAthlete");
+      const thMis = document.getElementById("thDailyMissed");
+      const arrAth = document.getElementById("arrowDailyAthlete");
+      const arrMis = document.getElementById("arrowDailyMissed");
+      if (thAth) thAth.classList.toggle("sort-active", dailySortCol === "name");
+      if (thMis) thMis.classList.toggle("sort-active", dailySortCol === "missed");
+      if (arrAth) arrAth.innerText = dailySortCol === "name" ? (dailySortDir === "asc" ? "▲" : "▼") : "↕";
+      if (arrMis) arrMis.innerText = dailySortCol === "missed" ? (dailySortDir === "desc" ? "▼" : "▲") : "↕";
+    }
+
+    document.getElementById("thDailyAthlete").addEventListener("click", () => {
+      if (dailySortCol === "name") {
+        dailySortDir = dailySortDir === "asc" ? "desc" : "asc";
+      } else {
+        dailySortCol = "name";
+        dailySortDir = "asc";
+      }
+      renderDailyView();
+    });
+
+    document.getElementById("thDailyMissed").addEventListener("click", () => {
+      if (dailySortCol === "missed") {
+        dailySortDir = dailySortDir === "desc" ? "asc" : "desc";
+      } else {
+        dailySortCol = "missed";
+        dailySortDir = "desc";
+      }
+      renderDailyView();
+    });
+
     function renderDailyView() {
       const tbody = document.getElementById("dailyTableBody");
       const teamFilter = document.getElementById("dailyTeamFilter").value;
       const search = document.getElementById("dailySearchInput").value.trim().toLowerCase();
+
+      updateDailySortHeaders();
 
       const dayOfWeek = getDayOfWeek(selectedPracticeDate);
       const isFri = dayOfWeek === 5;
@@ -3098,7 +3278,9 @@
       document.getElementById("dailyPracticeDayTitle").innerText = dayTitle;
       document.getElementById("dailyPracticeDateFormatted").innerText = formatDateForDisplay(selectedPracticeDate);
 
-      const memberKeys = Object.keys(membersMap).filter(key => {
+      const eligibleDates = getEligibleWindowDates();
+
+      const memberEntries = Object.keys(membersMap).filter(key => {
         const m = membersMap[key];
         if (teamFilter === "Setting Team") {
           if (!m.isSettingTeam) return false;
@@ -3107,32 +3289,42 @@
         }
         if (search && !m.fullName.toLowerCase().includes(search)) return false;
         return true;
-      });
+      }).map(key => ({
+        key,
+        m: membersMap[key],
+        stats: computeAthleteWindowStats(key, eligibleDates)
+      }));
 
-      memberKeys.sort((a, b) => membersMap[a].fullName.localeCompare(membersMap[b].fullName));
+      memberEntries.sort((a, b) => {
+        if (dailySortCol === "missed") {
+          const diff = a.stats.missedPractices - b.stats.missedPractices;
+          if (diff !== 0) return dailySortDir === "asc" ? diff : -diff;
+        }
+        const cmp = a.m.fullName.localeCompare(b.m.fullName);
+        return dailySortCol === "name" && dailySortDir === "desc" ? -cmp : cmp;
+      });
 
       let presentCount = 0;
       let excusedCount = 0;
       let absentCount = 0;
 
-      memberKeys.forEach(k => {
-        const r = getAthleteRecordForDate(k, selectedPracticeDate);
+      memberEntries.forEach(({ key }) => {
+        const r = getAthleteRecordForDate(key, selectedPracticeDate);
         if (r && r.status === "present") presentCount++;
         else if (r && r.status === "excused") excusedCount++;
         else absentCount++;
       });
 
       document.getElementById("dailyAttendanceCountSummary").innerText =
-        `${presentCount} Present · ${excusedCount} Excused · ${absentCount} Absent (${memberKeys.length} listed)`;
+        `${presentCount} Present · ${excusedCount} Excused · ${absentCount} Absent (${memberEntries.length} listed)`;
 
-      if (memberKeys.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" class="empty-state">No athletes found matching filters.</td></tr>`;
+      if (memberEntries.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="empty-state">No athletes found matching filters.</td></tr>`;
         return;
       }
 
       let rowsHtml = "";
-      memberKeys.forEach(nameKey => {
-        const m = membersMap[nameKey];
+      memberEntries.forEach(({ key: nameKey, m, stats }) => {
         const r = getAthleteRecordForDate(nameKey, selectedPracticeDate);
         const isPresent = Boolean(r && r.status === "present");
         const isExcused = Boolean(r && r.status === "excused");
@@ -3143,24 +3335,28 @@
           if (ev.excuseEveryone) {
             statusBadge = `<span class="badge badge-excused">📝 Excused (Trip)</span>`;
           } else if (ev.noMissedPenalty) {
-            statusBadge = `<span class="badge badge-absent" style="opacity: 0.75; background: #23232c; border-color: var(--border-color); color: var(--text-muted);" title="Not attending this event does not count as a missed practice">Optional (No Penalty)</span>`;
+            statusBadge = `<span class="badge badge-absent" style="opacity: 0.75; background: #23232c; border-color: var(--border-color); color: var(--text-muted);" title="Not attending this event does not count as a missed practice">Optional</span>`;
           }
         }
 
         if (isPresent) {
           if (ev && ev.allowsMinusAbsence) {
-            statusBadge = `<span class="badge badge-present" style="background: rgba(255, 202, 40, 0.2); border-color: rgba(255, 202, 40, 0.5); color: #ffd54f;">🥊 Present (Comp Credit)</span>`;
+            statusBadge = `<span class="badge badge-present" style="background: rgba(255, 202, 40, 0.2); border-color: rgba(255, 202, 40, 0.5); color: #ffd54f;">🥊 Present (-1 Abs)</span>`;
           } else if (ev) {
             statusBadge = `<span class="badge badge-present" style="background: rgba(33, 150, 243, 0.2); border-color: rgba(33, 150, 243, 0.5); color: #90caf9;">🧗 Present (+1 pt)</span>`;
           } else {
             statusBadge = `<span class="badge badge-present">✅ Present</span>`;
           }
         } else if (isExcused) {
-          const shortNote = excuseNote ? `(${escapeHtml(excuseNote.slice(0, 18))}${excuseNote.length > 18 ? '...' : ''})` : '';
+          const shortNote = excuseNote ? `(${escapeHtml(excuseNote.slice(0, 16))}${excuseNote.length > 16 ? '...' : ''})` : '';
           statusBadge = `<span class="badge badge-excused" onclick="openExcuseModal('${escapeHtml(nameKey)}')">📝 Excused ${shortNote}</span>`;
         }
 
         const teamClass = m.team === "Comp Team" ? "comp" : "rec";
+
+        let missedBtnClass = "missed-ok";
+        if (stats.missedPractices >= 2) missedBtnClass = "missed-danger";
+        else if (stats.missedPractices === 1) missedBtnClass = "missed-warn";
 
         const checkInBtn = isPresent
           ? `<button type="button" class="btn btn-toggle-checkin checked btn-sm" onclick="toggleCheckIn('${escapeHtml(nameKey)}', false)" title="Click to remove check-in">✓ Checked In</button>`
@@ -3168,17 +3364,22 @@
 
         const excuseBtn = isExcused
           ? `<button type="button" class="btn btn-outline btn-sm" onclick="openExcuseModal('${escapeHtml(nameKey)}')">Edit Excuse</button>`
-          : `<button type="button" class="btn btn-outline btn-sm" onclick="openExcuseModal('${escapeHtml(nameKey)}')">📝 Excuse</button>`;
+          : `<button type="button" class="btn btn-outline btn-sm" onclick="openExcuseModal('${escapeHtml(nameKey)}')">Excuse</button>`;
 
         rowsHtml += `
           <tr>
-            <td><span class="team-badge ${teamClass}">${escapeHtml(m.team)}</span></td>
+            <td><span class="team-badge ${teamClass}">${escapeHtml(m.team === 'Comp Team' ? 'Comp' : 'Rec')}</span></td>
             <td>
               <div class="athlete-name-group">
                 <span class="athlete-name">${escapeHtml(m.fullName)}</span>
-                ${m.isSettingTeam ? `<span class="badge-setter">🧗 Setter</span>` : ''}
-                <button type="button" class="btn-info-icon" onclick="openAthleteInfo('${escapeHtml(nameKey)}')" title="View info & email">ⓘ Info</button>
+                ${m.isSettingTeam ? `<span class="badge-setter">Setter</span>` : ''}
+                <button type="button" class="btn-info-icon" onclick="openAthleteInfo('${escapeHtml(nameKey)}')" title="View info & email">ⓘ</button>
               </div>
+            </td>
+            <td style="text-align: center;">
+              <button type="button" class="stat-link-badge ${missedBtnClass}" onclick="openMissedDetails('${escapeHtml(nameKey)}')" title="View missed practices">
+                ${stats.missedPractices}
+              </button>
             </td>
             <td>${statusBadge}</td>
             <td>${checkInBtn}</td>
@@ -3878,16 +4079,54 @@
     // VIEW 2: COMP & REC TEAM TRACKER
     // ──────────────────────────────────────────────
     let trackerSelectedTeam = "Comp Team";
+    let trackerSortCol = "points"; // "points" | "missed" | "name" | "excused"
+    let trackerSortDir = "desc";   // "desc" | "asc"
 
-    document.querySelectorAll(".pill-btn").forEach(btn => {
+    document.querySelectorAll("[data-team]").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active", "comp", "rec"));
+        document.querySelectorAll("[data-team]").forEach(b => b.classList.remove("active", "comp", "rec"));
         btn.classList.add("active");
         if (btn.getAttribute("data-team") === "Comp Team") btn.classList.add("comp");
         if (btn.getAttribute("data-team") === "Rec Team") btn.classList.add("rec");
         trackerSelectedTeam = btn.getAttribute("data-team");
         renderTrackerView();
       });
+    });
+
+    function updateTrackerSortHeaders() {
+      const cols = [
+        { id: "thTrackerAthlete", arrowId: "arrowTrackerAthlete", key: "name" },
+        { id: "thTrackerMissed", arrowId: "arrowTrackerMissed", key: "missed" },
+        { id: "thTrackerPoints", arrowId: "arrowTrackerPoints", key: "points" },
+        { id: "thTrackerExcused", arrowId: "arrowTrackerExcused", key: "excused" }
+      ];
+      cols.forEach(c => {
+        const th = document.getElementById(c.id);
+        const arr = document.getElementById(c.arrowId);
+        const active = trackerSortCol === c.key;
+        if (th) th.classList.toggle("sort-active", active);
+        if (arr) arr.innerText = active ? (trackerSortDir === "asc" ? "▲" : "▼") : "↕";
+      });
+    }
+
+    [
+      { id: "thTrackerAthlete", key: "name", defaultDir: "asc" },
+      { id: "thTrackerMissed", key: "missed", defaultDir: "desc" },
+      { id: "thTrackerPoints", key: "points", defaultDir: "desc" },
+      { id: "thTrackerExcused", key: "excused", defaultDir: "desc" }
+    ].forEach(c => {
+      const th = document.getElementById(c.id);
+      if (th) {
+        th.addEventListener("click", () => {
+          if (trackerSortCol === c.key) {
+            trackerSortDir = trackerSortDir === "desc" ? "asc" : "desc";
+          } else {
+            trackerSortCol = c.key;
+            trackerSortDir = c.defaultDir;
+          }
+          renderTrackerView();
+        });
+      }
     });
 
     function renderTrackerView() {
@@ -3897,6 +4136,8 @@
       const friSunOnly = document.getElementById("checkFriSunOnly").checked;
       const search = document.getElementById("trackerSearchInput").value.trim().toLowerCase();
 
+      updateTrackerSortHeaders();
+
       const allDates = getAllDates();
 
       const eligibleDates = allDates.filter(d => {
@@ -3904,14 +4145,12 @@
         if (endDate && d > endDate) return false;
         if (friSunOnly && !isFridayOrSunday(d) && !eventsMap[d]) return false;
         return true;
-      });
-
-      eligibleDates.sort();
+      }).sort();
 
       document.getElementById("trackerMetaText").innerText =
-        `Showing ${trackerSelectedTeam} from ${formatDateForDisplay(startDate)} to ${formatDateForDisplay(endDate)}`;
+        `${trackerSelectedTeam} · ${formatDateForDisplay(startDate)} – ${formatDateForDisplay(endDate)}`;
       document.getElementById("trackerPracticesListSummary").innerText =
-        `${eligibleDates.length} practice session${eligibleDates.length === 1 ? '' : 's'} scheduled in window`;
+        `${eligibleDates.length} practice session${eligibleDates.length === 1 ? '' : 's'}`;
 
       const memberKeys = Object.keys(membersMap).filter(key => {
         const m = membersMap[key];
@@ -3926,68 +4165,30 @@
 
       const memberStats = memberKeys.map(key => {
         const m = membersMap[key];
-        let attended = 0;
-        let excused = 0;
-        let rawMissed = 0;
-        let compAllowancesEarned = 0;
-        let attendedEvents = [];
-
-        eligibleDates.forEach(dateStr => {
-          const rec = getAthleteRecordForDate(key, dateStr);
-          const isPresent = Boolean(rec && rec.status === "present");
-          const isExcused = Boolean(rec && rec.status === "excused");
-          const ev = eventsMap[dateStr];
-
-          if (isPresent) {
-            attended++;
-            if (ev) {
-              attendedEvents.push(ev);
-              if (ev.allowsMinusAbsence) compAllowancesEarned++;
-            }
-          } else if (isExcused) {
-            excused++;
-          } else {
-            // Absent
-            if (ev) {
-              if (ev.excuseEveryone) {
-                excused++; // Automatically excused for whole-team trip
-              } else if (!ev.noMissedPenalty) {
-                if (m.team === "Comp Team" || (rec && rec.status === "absent")) rawMissed++;
-              }
-            } else {
-              if (m.team === "Comp Team" || (rec && rec.status === "absent")) rawMissed++;
-            }
-          }
-        });
-
-        // Apply comp allowances (-1 absence point for each comp allowance earned)
-        let missedPractices = rawMissed;
-        let effectiveExcused = excused;
-        if (compAllowancesEarned > 0 && missedPractices > 0) {
-          const deduction = Math.min(missedPractices, compAllowancesEarned);
-          missedPractices -= deduction;
-          effectiveExcused += deduction;
-        }
-
-        const attendancePoints = m.pointsRewardOverride !== null ? m.pointsRewardOverride : attended;
-        const finalMissed = m.missedOverride !== null ? m.missedOverride : missedPractices;
-
+        const stats = computeAthleteWindowStats(key, eligibleDates);
         return {
           key,
           fullName: m.fullName,
           email: m.email,
           team: m.team,
-          attendancePoints,
-          missedPractices: finalMissed,
-          excused: effectiveExcused,
-          attended,
-          attendedEvents,
-          compAllowancesEarned,
-          hasOverride: m.pointsRewardOverride !== null || m.missedOverride !== null
+          ...stats
         };
       });
 
-      memberStats.sort((a, b) => b.attendancePoints - a.attendancePoints || a.missedPractices - b.missedPractices);
+      memberStats.sort((a, b) => {
+        let diff = 0;
+        if (trackerSortCol === "missed") {
+          diff = a.missedPractices - b.missedPractices;
+        } else if (trackerSortCol === "points") {
+          diff = a.attendancePoints - b.attendancePoints;
+        } else if (trackerSortCol === "excused") {
+          diff = a.excused - b.excused;
+        } else if (trackerSortCol === "name") {
+          diff = a.fullName.localeCompare(b.fullName);
+        }
+        if (diff !== 0) return trackerSortDir === "asc" ? diff : -diff;
+        return b.attendancePoints - a.attendancePoints || a.fullName.localeCompare(b.fullName);
+      });
 
       if (memberStats.length === 0) {
         tbody.innerHTML = `<tr><td colspan="6" class="empty-state">No ${trackerSelectedTeam} members found.</td></tr>`;
@@ -4004,12 +4205,12 @@
 
         html += `
           <tr>
-            <td><span class="team-badge ${teamClass}">${escapeHtml(stat.team)}</span></td>
+            <td><span class="team-badge ${teamClass}">${escapeHtml(stat.team === 'Comp Team' ? 'Comp' : 'Rec')}</span></td>
             <td>
               <div class="athlete-name-group">
                 <span class="athlete-name">${escapeHtml(stat.fullName)}</span>
-                ${membersMap[stat.key].isSettingTeam ? `<span class="badge-setter">🧗 Setter</span>` : ''}
-                <button type="button" class="btn-info-icon" onclick="openAthleteInfo('${escapeHtml(stat.key)}')" title="View info & email">ⓘ Info</button>
+                ${membersMap[stat.key].isSettingTeam ? `<span class="badge-setter">Setter</span>` : ''}
+                <button type="button" class="btn-info-icon" onclick="openAthleteInfo('${escapeHtml(stat.key)}')" title="View info & email">ⓘ</button>
               </div>
             </td>
             <td style="text-align: center;">
@@ -4569,6 +4770,45 @@
     // ──────────────────────────────────────────────
     let setterStatusFilter = "ALL"; // ALL, YELLOW, RED
     let setterTeamFilter = localStorage.getItem("rutgers_att_setter_team") || "Comp Team"; // Defaults to Comp Team
+    let setterSortCol = "name"; // "name" | "missed"
+    let setterSortDir = "asc";  // "asc" | "desc"
+
+    function updateSetterSortHeaders() {
+      const btnName = document.getElementById("btnSetterSortName");
+      const btnMissed = document.getElementById("btnSetterSortMissed");
+      const arrName = document.getElementById("arrowSetterName");
+      const arrMissed = document.getElementById("arrowSetterMissed");
+      if (btnName) btnName.classList.toggle("sort-active", setterSortCol === "name");
+      if (btnMissed) btnMissed.classList.toggle("sort-active", setterSortCol === "missed");
+      if (arrName) arrName.innerText = setterSortCol === "name" ? (setterSortDir === "asc" ? "▲" : "▼") : "↕";
+      if (arrMissed) arrMissed.innerText = setterSortCol === "missed" ? (setterSortDir === "desc" ? "▼" : "▲") : "↕";
+    }
+
+    const btnSetterSortName = document.getElementById("btnSetterSortName");
+    if (btnSetterSortName) {
+      btnSetterSortName.addEventListener("click", () => {
+        if (setterSortCol === "name") {
+          setterSortDir = setterSortDir === "asc" ? "desc" : "asc";
+        } else {
+          setterSortCol = "name";
+          setterSortDir = "asc";
+        }
+        renderSettersView();
+      });
+    }
+
+    const btnSetterSortMissed = document.getElementById("btnSetterSortMissed");
+    if (btnSetterSortMissed) {
+      btnSetterSortMissed.addEventListener("click", () => {
+        if (setterSortCol === "missed") {
+          setterSortDir = setterSortDir === "desc" ? "asc" : "desc";
+        } else {
+          setterSortCol = "missed";
+          setterSortDir = "desc";
+        }
+        renderSettersView();
+      });
+    }
 
     function initSetterTeamPills() {
       const compPill = document.getElementById("pillSetterTeamComp");
@@ -4593,12 +4833,20 @@
       if (!container) return;
       const search = (document.getElementById("settersSearchInput") ? document.getElementById("settersSearchInput").value : "").trim().toLowerCase();
 
+      updateSetterSortHeaders();
+
       // Read synchronized date range filter
       const startDate = document.getElementById("settersStartDate") ? document.getElementById("settersStartDate").value : (localStorage.getItem("rutgers_att_start_date") || "2026-09-01");
       const endDate = document.getElementById("settersEndDate") ? document.getElementById("settersEndDate").value : (localStorage.getItem("rutgers_att_end_date") || getTodayString());
       const friSunOnly = document.getElementById("checkSettersFriSunOnly") ? document.getElementById("checkSettersFriSunOnly").checked : true;
 
       const weeks = getSemesterWeeks(startDate, endDate, friSunOnly);
+      const eligibleDates = getAllDates().filter(d => {
+        if (startDate && d < startDate) return false;
+        if (endDate && d > endDate) return false;
+        if (friSunOnly && !isFridayOrSunday(d) && !eventsMap[d]) return false;
+        return true;
+      }).sort();
 
       const setterKeys = Object.keys(membersMap).filter(k => {
         const m = membersMap[k];
@@ -4608,22 +4856,21 @@
         return true;
       });
 
-      setterKeys.sort((a, b) => membersMap[a].fullName.localeCompare(membersMap[b].fullName));
-
       // Update summary meta
       const metaEl = document.getElementById("settersDateRangeMeta");
       if (metaEl) {
-        metaEl.innerText = `Showing ${setterTeamFilter === 'ALL' ? 'All Setters' : setterTeamFilter} (${setterKeys.length} setters) · ${weeks.length} week${weeks.length === 1 ? '' : 's'} (${formatDateForDisplay(startDate)} – ${formatDateForDisplay(endDate)})`;
+        metaEl.innerText = `${setterKeys.length} setters · ${weeks.length} week${weeks.length === 1 ? '' : 's'} (${formatDateForDisplay(startDate)} – ${formatDateForDisplay(endDate)})`;
       }
 
       if (setterKeys.length === 0) {
-        container.innerHTML = `<div class="empty-state">No setters found matching filters (${setterTeamFilter}). Click "All Setters" or "⚙️ Manage Setters & Roster".</div>`;
+        container.innerHTML = `<div class="empty-state">No setters found matching filters (${setterTeamFilter}). Click "All" or "⚙️ Roster".</div>`;
         return;
       }
 
-      // Precompute each setter's weekly status
+      // Precompute each setter's weekly status and missed practices count
       const setterDataList = setterKeys.map(k => {
         const m = membersMap[k];
+        const stats = computeAthleteWindowStats(k, eligibleDates);
         let yellowWeeksCount = 0;
         let redWeeksCount = 0;
 
@@ -4691,6 +4938,7 @@
         return {
           key: k,
           member: m,
+          missedPractices: stats.missedPractices,
           yellowWeeksCount,
           redWeeksCount,
           weekStats
@@ -4704,8 +4952,18 @@
         return true;
       });
 
+      // Sort by setterSortCol
+      filteredSetters.sort((a, b) => {
+        if (setterSortCol === "missed") {
+          const diff = a.missedPractices - b.missedPractices;
+          if (diff !== 0) return setterSortDir === "asc" ? diff : -diff;
+        }
+        const cmp = a.member.fullName.localeCompare(b.member.fullName);
+        return setterSortCol === "name" && setterSortDir === "desc" ? -cmp : cmp;
+      });
+
       if (filteredSetters.length === 0) {
-        container.innerHTML = `<div class="empty-state">No setters match the selected status filter (${setterStatusFilter}).</div>`;
+        container.innerHTML = `<div class="empty-state">No setters match the selected status filter.</div>`;
         return;
       }
 
@@ -4713,6 +4971,10 @@
       filteredSetters.forEach(item => {
         const m = item.member;
         const teamBadgeClass = m.team === "Comp Team" ? "comp" : "rec";
+
+        let missedBtnClass = "missed-ok";
+        if (item.missedPractices >= 2) missedBtnClass = "missed-danger";
+        else if (item.missedPractices === 1) missedBtnClass = "missed-warn";
 
         let tilesHtml = "";
         item.weekStats.forEach(ws => {
@@ -4729,26 +4991,22 @@
         cardsHtml += `
           <div class="setter-card">
             <div class="setter-card-header">
-              <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-                <span class="team-badge ${teamBadgeClass}">${escapeHtml(m.team)}</span>
-                <span class="badge-setter">🧗 Setting Team</span>
-                <span style="font-size: 1.05rem; font-weight: 700; color: #fff;">${escapeHtml(m.fullName)}</span>
-                <button type="button" class="btn-info-icon" onclick="openAthleteInfo('${escapeHtml(item.key)}')" title="View info">ⓘ Info</button>
+              <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                <span class="team-badge ${teamBadgeClass}">${escapeHtml(m.team === 'Comp Team' ? 'Comp' : 'Rec')}</span>
+                <span style="font-size: 0.98rem; font-weight: 700; color: #fff;">${escapeHtml(m.fullName)}</span>
+                <button type="button" class="btn-info-icon" onclick="openAthleteInfo('${escapeHtml(item.key)}')" title="View info">ⓘ</button>
               </div>
-              <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 0.82rem;">
-                ${item.yellowWeeksCount > 0 ? `<span style="background: rgba(255, 202, 40, 0.15); border: 1px solid rgba(255, 202, 40, 0.45); color: #ffd54f; padding: 2px 8px; border-radius: 999px; font-weight: 700;">⚠️ ${item.yellowWeeksCount} Week(s) Excusable</span>` : ''}
-                ${item.redWeeksCount > 0 ? `<span style="background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.45); color: #f87171; padding: 2px 8px; border-radius: 999px; font-weight: 700;">❌ ${item.redWeeksCount} Week(s) 2+ Absent</span>` : ''}
-                ${item.yellowWeeksCount === 0 && item.redWeeksCount === 0 ? `<span style="background: rgba(46, 125, 50, 0.15); border: 1px solid rgba(46, 125, 50, 0.45); color: var(--active-green-text); padding: 2px 8px; border-radius: 999px; font-weight: 700;">✅ Perfect Attendance</span>` : ''}
+              <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 0.78rem;">
+                ${item.yellowWeeksCount > 0 ? `<span style="color: #ffd54f; font-weight: 600;">⚠️ ${item.yellowWeeksCount} Excusable</span>` : ''}
+                ${item.redWeeksCount > 0 ? `<span style="color: #f87171; font-weight: 600;">❌ ${item.redWeeksCount} 2+ Absent</span>` : ''}
+                <button type="button" class="stat-link-badge ${missedBtnClass}" onclick="openMissedDetails('${escapeHtml(item.key)}')" title="Click to view missed practices breakdown" style="font-size: 0.78rem; padding: 2px 9px;">
+                  Missed: ${item.missedPractices}
+                </button>
               </div>
             </div>
 
-            <div>
-              <div style="font-size: 0.76rem; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.03em; font-weight: 700;">
-                Weekly Attendance Calendar (Click week to excuse)
-              </div>
-              <div class="weeks-calendar-grid">
-                ${tilesHtml}
-              </div>
+            <div class="weeks-calendar-grid">
+              ${tilesHtml}
             </div>
           </div>
         `;
