@@ -1083,7 +1083,7 @@
       return `https://${val}`;
     }
 
-    function renderQrToCanvas(canvas, text, targetSize = 170, quietZoneModules = 2) {
+    function renderQrToCanvas(canvas, text, targetSize = 170, quietZoneModules = 2, exactSize = false) {
       if (typeof window.qrcode !== "function") {
         throw new Error("QR library not loaded");
       }
@@ -1093,18 +1093,25 @@
       const count = qr.getModuleCount();
       const totalModules = count + quietZoneModules * 2;
       const cellSize = Math.max(2, Math.floor(targetSize / totalModules));
-      const actualSize = cellSize * totalModules;
+      const qrSpan = cellSize * totalModules;
+      const canvasSize = exactSize ? targetSize : qrSpan;
+      const offset = exactSize ? Math.floor((targetSize - qrSpan) / 2) : 0;
 
-      canvas.width = actualSize;
-      canvas.height = actualSize;
+      canvas.width = canvasSize;
+      canvas.height = canvasSize;
       const ctx = canvas.getContext("2d");
       ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, actualSize, actualSize);
+      ctx.fillRect(0, 0, canvasSize, canvasSize);
       ctx.fillStyle = "#000000";
       for (let r = 0; r < count; r++) {
         for (let c = 0; c < count; c++) {
           if (qr.isDark(r, c)) {
-            ctx.fillRect((c + quietZoneModules) * cellSize, (r + quietZoneModules) * cellSize, cellSize, cellSize);
+            ctx.fillRect(
+              offset + (c + quietZoneModules) * cellSize,
+              offset + (r + quietZoneModules) * cellSize,
+              cellSize,
+              cellSize
+            );
           }
         }
       }
@@ -1114,7 +1121,7 @@
       try {
         const finalUrl = normalizeUrl(url);
         const canvas = document.createElement("canvas");
-        renderQrToCanvas(canvas, finalUrl, 600, 3);
+        renderQrToCanvas(canvas, finalUrl, 1000, 3, true);
         const dataUrl = canvas.toDataURL("image/png");
         const a = document.createElement("a");
         a.href = dataUrl;
