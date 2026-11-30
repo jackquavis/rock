@@ -350,6 +350,233 @@
                 font-size: 1.3rem;
             }
         }
+
+        /* Secondary Action Button */
+        .secondary-btn {
+            width: 100%;
+            margin-top: 0.75rem;
+            padding: 0.85rem 1.25rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            font-family: inherit;
+            color: var(--text-light);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .secondary-btn:hover {
+            background: rgba(255, 255, 255, 0.09);
+            border-color: #4a4a5a;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .modal-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        /* History View */
+        .history-card {
+            max-width: 560px;
+        }
+
+        .history-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 1.25rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .back-btn {
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 0.45rem 0.85rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .back-btn:hover {
+            color: #fff;
+            border-color: var(--scarlet);
+        }
+
+        .athlete-title-wrap {
+            text-align: right;
+        }
+
+        .athlete-title-name {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-light);
+        }
+
+        .team-pill {
+            display: inline-block;
+            margin-top: 3px;
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            background: rgba(204, 0, 51, 0.16);
+            color: #ff6b8b;
+            border: 1px solid rgba(204, 0, 51, 0.35);
+        }
+
+        .team-pill.rec {
+            background: rgba(59, 130, 246, 0.15);
+            color: #93c5fd;
+            border-color: rgba(59, 130, 246, 0.35);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 1.25rem;
+        }
+
+        .stat-box {
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 0.85rem 0.5rem;
+            text-align: center;
+        }
+
+        .stat-box-val {
+            font-size: 1.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        .stat-box-label {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        .history-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin-bottom: 1rem;
+        }
+
+        .history-tab {
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 0.55rem 0.4rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.15s ease;
+        }
+
+        .history-tab.active {
+            background: var(--scarlet);
+            border-color: var(--scarlet);
+            color: #fff;
+        }
+
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 340px;
+            overflow-y: auto;
+            padding-right: 2px;
+        }
+
+        .history-item {
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 0.8rem 0.95rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .history-item-date {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .history-item-sub {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .history-item-note {
+            font-size: 0.8rem;
+            color: #ffd54f;
+            margin-top: 5px;
+        }
+
+        .status-chip {
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .status-chip.present {
+            background: rgba(34, 197, 94, 0.15);
+            color: #86efac;
+            border: 1px solid rgba(34, 197, 94, 0.35);
+        }
+
+        .status-chip.missed {
+            background: rgba(239, 68, 68, 0.15);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.35);
+        }
+
+        .status-chip.excused {
+            background: rgba(245, 158, 11, 0.15);
+            color: #fcd34d;
+            border: 1px solid rgba(245, 158, 11, 0.35);
+        }
+
+        .history-empty {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            background: var(--input-bg);
+            border: 1px dashed var(--border-color);
+            border-radius: 10px;
+        }
     </style>
 </head>
 <body>
@@ -387,7 +614,47 @@
                 <span class="btn-text">Check In</span>
                 <span class="spinner"></span>
             </button>
+
+            <button type="button" class="secondary-btn hidden" id="viewAttendanceBtn">
+                📊 See Attendance History
+            </button>
         </form>
+    </div>
+
+    <!-- Personal Attendance History Card -->
+    <div class="card history-card hidden" id="historyCard">
+        <div class="history-header">
+            <button type="button" class="back-btn" id="historyBackBtn">← Back to Check-In</button>
+            <div class="athlete-title-wrap">
+                <div class="athlete-title-name" id="historyAthleteName">Athlete</div>
+                <span class="team-pill" id="historyTeamBadge">Rec Team</span>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-box-val" id="histPointsVal" style="color: #ffca28;">0</div>
+                <div class="stat-box-label">Attendance Pts</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-box-val" id="histMissedVal" style="color: #86efac;">0</div>
+                <div class="stat-box-label">Missed</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-box-val" id="histExcusedVal" style="color: #fcd34d;">0</div>
+                <div class="stat-box-label">Excused</div>
+            </div>
+        </div>
+
+        <div class="history-tabs">
+            <button type="button" class="history-tab active" data-hist-tab="missed" id="tabHistMissed">Missed (0)</button>
+            <button type="button" class="history-tab" data-hist-tab="excused" id="tabHistExcused">Excuses (0)</button>
+            <button type="button" class="history-tab" data-hist-tab="attended" id="tabHistAttended">Attended (0)</button>
+        </div>
+
+        <div class="history-list" id="historyListContainer">
+            <div class="history-empty">Loading attendance history...</div>
+        </div>
     </div>
 
     <div class="footer">Rutgers University Rock Climbing</div>
@@ -402,13 +669,16 @@
             </div>
             <h2>You're Checked In!</h2>
             <p id="successMessage">Your attendance has been recorded.</p>
-            <button class="modal-close-btn" id="modalCloseBtn">Done</button>
+            <div class="modal-actions">
+                <button type="button" class="modal-close-btn" id="modalViewHistoryBtn">See Attendance History</button>
+                <button type="button" class="secondary-btn" id="modalCloseBtn" style="margin-top: 0;">Done</button>
+            </div>
         </div>
     </div>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
-        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
+        import { getFirestore, collection, addDoc, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyDIIbSN2nBnpf946yLNCS9vfq41dWb-w2I",
@@ -423,13 +693,18 @@
         const db = getFirestore(app);
 
         // DOM refs
+        const mainCard = document.getElementById("mainCard");
+        const historyCard = document.getElementById("historyCard");
         const practiceNameEl = document.getElementById("practiceName");
         const practiceDateEl = document.getElementById("practiceDate");
         const attendanceForm = document.getElementById("attendanceForm");
         const submitBtn = document.getElementById("submitBtn");
+        const viewAttendanceBtn = document.getElementById("viewAttendanceBtn");
         const errorBanner = document.getElementById("errorBanner");
         const successModal = document.getElementById("successModal");
         const modalCloseBtn = document.getElementById("modalCloseBtn");
+        const modalViewHistoryBtn = document.getElementById("modalViewHistoryBtn");
+        const historyBackBtn = document.getElementById("historyBackBtn");
         const successMessage = document.getElementById("successMessage");
 
         const firstNameInput = document.getElementById("firstName");
@@ -456,8 +731,19 @@
             day: "numeric"
         });
 
-        // ── LocalStorage Draft ──
+        // ── LocalStorage Draft & Session Check-Ins ──
         const DRAFT_KEY = "rurc_attendance_names_draft";
+        const SESSION_KEY = "rurc_session_checkins";
+
+        function updateViewHistoryBtnVisibility() {
+            const fn = firstNameInput.value.trim();
+            const ln = lastNameInput.value.trim();
+            if (fn && ln) {
+                viewAttendanceBtn.classList.remove("hidden");
+            } else {
+                viewAttendanceBtn.classList.add("hidden");
+            }
+        }
 
         function loadDraft() {
             try {
@@ -467,6 +753,7 @@
                     if (draft.lastName) lastNameInput.value = draft.lastName;
                 }
             } catch {}
+            updateViewHistoryBtnVisibility();
         }
 
         function saveDraft() {
@@ -476,6 +763,24 @@
                     lastName: lastNameInput.value.trim()
                 }));
             } catch {}
+            updateViewHistoryBtnVisibility();
+        }
+
+        function recordSessionCheckIn(nameKey, dateStr, practiceName) {
+            try {
+                const existing = JSON.parse(localStorage.getItem(SESSION_KEY) || "{}");
+                if (!existing[nameKey]) existing[nameKey] = {};
+                existing[nameKey][dateStr] = { status: "present", practiceName };
+                localStorage.setItem(SESSION_KEY, JSON.stringify(existing));
+            } catch {}
+        }
+
+        function getSessionCheckIns() {
+            try {
+                return JSON.parse(localStorage.getItem(SESSION_KEY) || "{}");
+            } catch {
+                return {};
+            }
         }
 
         firstNameInput.addEventListener("input", saveDraft);
@@ -491,6 +796,346 @@
         function hideError() {
             errorBanner.classList.remove("visible");
         }
+
+        // ── Attendance History Data & Helpers ──
+        let rosterCompKeys = new Set();
+        let historicalData = { specialEvents: {}, canonicalAliases: {}, athletes: [] };
+        let canonicalAliases = {
+            "alie yan": "Alison Yan",
+            "gigi keil": "Gigi Keil",
+            "gabriella keil": "Gigi Keil",
+            "gabby": "Gabby Cruz",
+            "nick s": "Nick Shelhoff",
+            "akhil": "Akhil Beere",
+            "sunday": "Sunday Cai"
+        };
+        let eventsMap = {};
+        let historicalRecordsByAthlete = {}; // nameKey -> { dateStr -> rec }
+        let historicalTeamByAthlete = {};    // nameKey -> team
+        let liveRecordsByAthlete = {};       // nameKey -> { dateStr -> rec }
+        let overridesByAthlete = {};         // nameKey -> override doc
+        let dataLoaded = false;
+
+        function normalizeName(name) {
+            if (!name) return "";
+            return name.trim().toLowerCase().replace(/\s+/g, " ");
+        }
+
+        function toCanonicalName(name) {
+            if (!name) return "";
+            const norm = normalizeName(name);
+            if (canonicalAliases[norm]) return canonicalAliases[norm];
+            return norm.split(" ").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+        }
+
+        function canonicalKey(name) {
+            return normalizeName(toCanonicalName(name));
+        }
+
+        function getDayOfWeek(dateStr) {
+            const parts = dateStr.split("-");
+            if (parts.length !== 3) return -1;
+            const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+            return d.getDay();
+        }
+
+        function isFridayOrSunday(dateStr) {
+            const day = getDayOfWeek(dateStr);
+            return day === 0 || day === 5;
+        }
+
+        function formatDateDisplay(dateStr) {
+            const parts = dateStr.split("-");
+            if (parts.length !== 3) return dateStr;
+            const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+            return d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+        }
+
+        function escapeHtml(str) {
+            if (!str) return "";
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        async function loadAttendanceSources(forceLive = false) {
+            if (!dataLoaded) {
+                try {
+                    const res = await fetch("../data/roster.json");
+                    if (res.ok) {
+                        const data = await res.json();
+                        (data.members || []).forEach(m => {
+                            if (m.name) rosterCompKeys.add(canonicalKey(m.name));
+                        });
+                    }
+                } catch {}
+
+                try {
+                    const res = await fetch("../data/historical_attendance.json");
+                    if (res.ok) {
+                        historicalData = await res.json();
+                        canonicalAliases = {
+                            ...(historicalData.canonicalAliases || {}),
+                            ...canonicalAliases
+                        };
+                        if (historicalData.specialEvents) {
+                            eventsMap = { ...historicalData.specialEvents };
+                        }
+                        (historicalData.athletes || []).forEach(a => {
+                            const cName = toCanonicalName(a.fullName);
+                            const nKey = canonicalKey(cName);
+                            if (a.team) historicalTeamByAthlete[nKey] = a.team;
+                            if (a.records) historicalRecordsByAthlete[nKey] = a.records;
+                        });
+                    }
+                } catch {}
+                dataLoaded = true;
+            }
+
+            if (forceLive || Object.keys(liveRecordsByAthlete).length === 0) {
+                try {
+                    const snap = await getDocs(collection(db, "submissions"));
+                    liveRecordsByAthlete = {};
+                    overridesByAthlete = {};
+                    snap.forEach(d => {
+                        const data = d.data();
+                        if (data.type === "attendance") {
+                            const cName = toCanonicalName(data.fullName || `${data.firstName || ""} ${data.lastName || ""}`.trim() || data.name);
+                            const nKey = canonicalKey(cName);
+                            if (nKey && data.practiceDate) {
+                                if (!liveRecordsByAthlete[nKey]) liveRecordsByAthlete[nKey] = {};
+                                liveRecordsByAthlete[nKey][data.practiceDate] = data;
+                            }
+                        } else if (data.type === "attendance_override") {
+                            const cName = toCanonicalName(data.fullName || data.nameKey || d.id.replace("override_", ""));
+                            const nKey = canonicalKey(cName);
+                            if (nKey) overridesByAthlete[nKey] = data;
+                        } else if (data.type === "attendance_event" && data.date) {
+                            eventsMap[data.date] = data;
+                        }
+                    });
+                } catch {
+                    // If public Firestore read is restricted by rules, fall back gracefully to historical JSON + session check-ins
+                }
+            }
+        }
+
+        function computePersonalHistory(fullNameInput) {
+            const cName = toCanonicalName(fullNameInput);
+            const nameKey = canonicalKey(cName);
+
+            const override = overridesByAthlete[nameKey] || null;
+            let team = "Rec Team";
+            if (override && override.team) {
+                team = override.team;
+            } else if (rosterCompKeys.has(nameKey) || historicalTeamByAthlete[nameKey] === "Comp Team") {
+                team = "Comp Team";
+            }
+
+            // Gather all known practice dates up through today
+            const datesSet = new Set();
+            Object.values(historicalRecordsByAthlete).forEach(recs => {
+                Object.keys(recs).forEach(d => datesSet.add(d));
+            });
+            Object.keys(eventsMap).forEach(d => datesSet.add(d));
+            Object.values(liveRecordsByAthlete).forEach(recs => {
+                Object.keys(recs).forEach(d => datesSet.add(d));
+            });
+
+            const sessionAll = getSessionCheckIns();
+            const sessionRecs = sessionAll[nameKey] || {};
+            Object.keys(sessionRecs).forEach(d => datesSet.add(d));
+
+            const todayStr = getTodayString();
+            const eligibleDates = Array.from(datesSet)
+                .filter(d => d >= "2026-09-01" && d <= todayStr && (isFridayOrSunday(d) || eventsMap[d]))
+                .sort();
+
+            const attendedList = [];
+            const missedList = [];
+            const nonEventExcusesList = [];
+            let compAllowancesEarned = 0;
+
+            eligibleDates.forEach(dateStr => {
+                const liveRec = liveRecordsByAthlete[nameKey] && liveRecordsByAthlete[nameKey][dateStr];
+                const histRec = historicalRecordsByAthlete[nameKey] && historicalRecordsByAthlete[nameKey][dateStr];
+                const sessRec = sessionRecs[dateStr];
+                const rec = liveRec || sessRec || histRec || null;
+
+                const ev = eventsMap[dateStr];
+                const dow = getDayOfWeek(dateStr);
+                const sessionName = ev ? ev.name : (dow === 5 ? "Friday Practice" : (dow === 0 ? "Sunday Practice" : "Team Practice"));
+
+                const isPresent = Boolean(rec && rec.status === "present");
+                const isExcused = Boolean(rec && rec.status === "excused");
+
+                if (isPresent) {
+                    attendedList.push({ dateStr, sessionName });
+                    if (ev && ev.allowsMinusAbsence) compAllowancesEarned++;
+                } else if (isExcused) {
+                    // Only show excuses that are NOT events
+                    if (!ev) {
+                        nonEventExcusesList.push({
+                            dateStr,
+                            sessionName,
+                            reason: (rec && rec.excuseNote) ? rec.excuseNote : "Excused"
+                        });
+                    }
+                } else {
+                    if (ev) {
+                        if (ev.excuseEveryone || ev.noMissedPenalty) {
+                            // Event excuses / optional events do not count as missed and are not shown in non-event excuses
+                        } else if (team === "Comp Team" || (rec && rec.status === "absent")) {
+                            missedList.push({ dateStr, sessionName, note: (rec && rec.notes) || "Unexcused absence" });
+                        }
+                    } else if (team === "Comp Team" || (rec && rec.status === "absent")) {
+                        missedList.push({ dateStr, sessionName, note: "Unexcused absence" });
+                    }
+                }
+            });
+
+            // Apply comp credit allowances (e.g. Fight Knight -1 absence)
+            const rawMissed = missedList.length;
+            const forgivenCount = compAllowancesEarned > 0 ? Math.min(rawMissed, compAllowancesEarned) : 0;
+            let missedCount = Math.max(0, rawMissed - forgivenCount);
+            if (override && override.missedOverride !== undefined && override.missedOverride !== null && override.missedOverride !== "") {
+                missedCount = Number(override.missedOverride);
+            }
+
+            let pointsCount = attendedList.length;
+            if (override && override.pointsRewardOverride !== undefined && override.pointsRewardOverride !== null && override.pointsRewardOverride !== "") {
+                pointsCount = Number(override.pointsRewardOverride);
+            }
+
+            return {
+                fullName: cName,
+                team,
+                pointsCount,
+                missedCount,
+                excusedCount: nonEventExcusesList.length,
+                attendedList: attendedList.slice().reverse(),
+                missedList: missedList.slice().reverse(),
+                nonEventExcusesList: nonEventExcusesList.slice().reverse(),
+                forgivenCount
+            };
+        }
+
+        let currentHistData = null;
+        let currentHistTab = "missed";
+
+        function renderHistoryList() {
+            const container = document.getElementById("historyListContainer");
+            if (!currentHistData) return;
+
+            if (currentHistTab === "missed") {
+                if (currentHistData.missedList.length === 0) {
+                    container.innerHTML = `<div class="history-empty">🎉 0 missed practices recorded!</div>`;
+                    return;
+                }
+                container.innerHTML = currentHistData.missedList.map((item, idx) => {
+                    const isForgiven = idx < currentHistData.forgivenCount;
+                    return `
+                        <div class="history-item">
+                            <div>
+                                <div class="history-item-date">${escapeHtml(formatDateDisplay(item.dateStr))}</div>
+                                <div class="history-item-sub">${escapeHtml(item.sessionName)}</div>
+                            </div>
+                            <span class="status-chip ${isForgiven ? "excused" : "missed"}">
+                                ${isForgiven ? "Comp Credit Applied" : "Missed"}
+                            </span>
+                        </div>
+                    `;
+                }).join("");
+            } else if (currentHistTab === "excused") {
+                if (currentHistData.nonEventExcusesList.length === 0) {
+                    container.innerHTML = `<div class="history-empty">No non-event excused absences recorded.</div>`;
+                    return;
+                }
+                container.innerHTML = currentHistData.nonEventExcusesList.map(item => `
+                    <div class="history-item">
+                        <div>
+                            <div class="history-item-date">${escapeHtml(formatDateDisplay(item.dateStr))}</div>
+                            <div class="history-item-sub">${escapeHtml(item.sessionName)}</div>
+                            <div class="history-item-note">Reason: ${escapeHtml(item.reason)}</div>
+                        </div>
+                        <span class="status-chip excused">Excused</span>
+                    </div>
+                `).join("");
+            } else {
+                if (currentHistData.attendedList.length === 0) {
+                    container.innerHTML = `<div class="history-empty">No attended practices found yet.</div>`;
+                    return;
+                }
+                container.innerHTML = currentHistData.attendedList.map(item => `
+                    <div class="history-item">
+                        <div>
+                            <div class="history-item-date">${escapeHtml(formatDateDisplay(item.dateStr))}</div>
+                            <div class="history-item-sub">${escapeHtml(item.sessionName)}</div>
+                        </div>
+                        <span class="status-chip present">Present</span>
+                    </div>
+                `).join("");
+            }
+        }
+
+        async function openAttendanceHistory() {
+            hideError();
+            const firstName = firstNameInput.value.trim().replace(/\s+/g, " ");
+            const lastName = lastNameInput.value.trim().replace(/\s+/g, " ");
+            if (!firstName || !lastName) {
+                showError("Please enter both your first and last name to view attendance history.");
+                return;
+            }
+
+            const fullName = `${firstName} ${lastName}`;
+            mainCard.classList.add("hidden");
+            historyCard.classList.remove("hidden");
+            document.getElementById("historyListContainer").innerHTML = `<div class="history-empty">Loading attendance history...</div>`;
+
+            await loadAttendanceSources(true);
+            currentHistData = computePersonalHistory(fullName);
+
+            document.getElementById("historyAthleteName").textContent = currentHistData.fullName;
+            const teamBadge = document.getElementById("historyTeamBadge");
+            teamBadge.textContent = currentHistData.team;
+            teamBadge.className = `team-pill ${currentHistData.team === "Comp Team" ? "" : "rec"}`;
+
+            document.getElementById("histPointsVal").textContent = currentHistData.pointsCount;
+            const missedEl = document.getElementById("histMissedVal");
+            missedEl.textContent = currentHistData.missedCount;
+            missedEl.style.color = currentHistData.missedCount === 0 ? "#86efac" : (currentHistData.missedCount === 1 ? "#fcd34d" : "#fca5a5");
+            document.getElementById("histExcusedVal").textContent = currentHistData.excusedCount;
+
+            document.getElementById("tabHistMissed").textContent = `Missed (${currentHistData.missedList.length})`;
+            document.getElementById("tabHistExcused").textContent = `Excuses (${currentHistData.nonEventExcusesList.length})`;
+            document.getElementById("tabHistAttended").textContent = `Attended (${currentHistData.attendedList.length})`;
+
+            renderHistoryList();
+        }
+
+        document.querySelectorAll("[data-hist-tab]").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll("[data-hist-tab]").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                currentHistTab = btn.getAttribute("data-hist-tab");
+                renderHistoryList();
+            });
+        });
+
+        viewAttendanceBtn.addEventListener("click", openAttendanceHistory);
+
+        modalViewHistoryBtn.addEventListener("click", () => {
+            successModal.classList.remove("visible");
+            openAttendanceHistory();
+        });
+
+        historyBackBtn.addEventListener("click", () => {
+            historyCard.classList.add("hidden");
+            mainCard.classList.remove("hidden");
+        });
 
         // ── Form submission ──
         attendanceForm.addEventListener("submit", async (e) => {
@@ -529,6 +1174,8 @@
                     timestamp: serverTimestamp(),
                     status: "present"
                 });
+
+                recordSessionCheckIn(canonicalKey(fullName), currentPracticeDate, currentPracticeName);
 
                 // Show success
                 successMessage.textContent = `${fullName}, you're checked in for ${currentPracticeName}!`;

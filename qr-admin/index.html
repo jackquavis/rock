@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rutgers Climbing — QR Code Admin</title>
+  <link rel="icon" type="image/png" href="../assets/R.png" />
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --scarlet: #cc0033;
+      --scarlet-hover: #e60039;
+      --scarlet-glow: rgba(204, 0, 51, 0.18);
+      --bg-dark: #0f0f12;
+      --bg-elevated: #17171c;
+      --card-bg: #1c1c22;
+      --card-hover: #23232b;
+      --input-bg: #131318;
+      --text-light: #f4f4f6;
+      --text-secondary: #c4c4cc;
+      --text-muted: #8b8b97;
+      --border-color: #2c2c35;
+      --active-green-text: #81c784;
+      --danger-red-text: #ff8a80;
+      --gold-star: #ffca28;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+      --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.65);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image: radial-gradient(circle at 50% 0%, rgba(204, 0, 51, 0.08) 0%, transparent 55%);
+      color: var(--text-light);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden { display: none !important; }
+
+    .wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 24px 60px;
+    }
+
+    /* Login */
+    .login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .center-box {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 34px 30px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .login-brand {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .login-brand img {
+      height: 60px;
+      margin-bottom: 12px;
+      object-fit: contain;
+    }
+
+    .login-brand h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .login-brand p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .warning-box {
+      background: rgba(198, 40, 40, 0.14);
+      border: 1px solid rgba(198, 40, 40, 0.45);
+      color: var(--danger-red-text);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-color);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .navbar-logo {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+    }
+
+    .navbar-brand h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .navbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .user-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4caf50;
+      box-shadow: 0 0 6px #4caf50;
+    }
+
+    /* Forms & Inputs */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    input[type="email"],
+    input[type="password"],
+    input[type="time"],
+    input[type="datetime-local"] {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      color: var(--text-light);
+      font-size: 0.9rem;
+      color-scheme: dark;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--scarlet);
+      box-shadow: 0 0 0 3px var(--scarlet-glow);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 0 14px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-sm {
+      height: 32px;
+      padding: 0 10px;
+      font-size: 0.78rem;
+    }
+
+    .btn-scarlet {
+      background: var(--scarlet);
+      color: #fff;
+    }
+    .btn-scarlet:hover {
+      background: var(--scarlet-hover);
+    }
+
+    .btn-outline {
+      background: var(--bg-elevated);
+      border-color: var(--border-color);
+      color: var(--text-secondary);
+    }
+    .btn-outline:hover {
+      background: var(--card-hover);
+      color: #fff;
+      border-color: #4a4a58;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+    }
+    .btn-ghost:hover {
+      background: var(--bg-elevated);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: rgba(198, 40, 40, 0.18);
+      border-color: rgba(198, 40, 40, 0.45);
+      color: var(--danger-red-text);
+    }
+    .btn-danger:hover {
+      background: rgba(198, 40, 40, 0.35);
+      color: #fff;
+    }
+
+    /* Layout */
+    .grid-layout {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .grid-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .preview-box {
+      background: var(--input-bg);
+      border: 1px dashed var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 14px 0;
+      min-height: 196px;
+    }
+
+    .preview-box canvas {
+      display: block;
+      background: #fff;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      max-width: 100%;
+      height: auto !important;
+    }
+
+    /* Saved QR Cards */
+    .qr-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .qr-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .qr-card-top {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .qr-thumb {
+      background: #fff;
+      padding: 6px;
+      border-radius: var(--radius-sm);
+      flex-shrink: 0;
+      width: 88px;
+      height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-thumb canvas {
+      width: 76px !important;
+      height: 76px !important;
+    }
+
+    .qr-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .qr-name {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: #fff;
+      margin-bottom: 3px;
+      word-break: break-word;
+    }
+
+    .qr-url {
+      display: block;
+      font-size: 0.78rem;
+      color: #90caf9;
+      text-decoration: none;
+      word-break: break-all;
+      margin-bottom: 6px;
+    }
+    .qr-url:hover {
+      text-decoration: underline;
+    }
+
+    .qr-meta {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      width: fit-content;
+      margin-top: 2px;
+    }
+
+    .status-pill.never {
+      background: rgba(46, 125, 50, 0.18);
+      border: 1px solid rgba(46, 125, 50, 0.45);
+      color: var(--active-green-text);
+    }
+
+    .status-pill.active {
+      background: rgba(255, 202, 40, 0.16);
+      border: 1px solid rgba(255, 202, 40, 0.45);
+      color: var(--gold-star);
+    }
+
+    .status-pill.expired {
+      background: rgba(198, 40, 40, 0.18);
+      border: 1px solid rgba(198, 40, 40, 0.45);
+      color: var(--danger-red-text);
+    }
+
+    .qr-card-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    /* Toast */
+    #toastContainer {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toast {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--scarlet);
+      color: var(--text-light);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      box-shadow: var(--shadow-lg);
+    }
+    .toast-success { border-left-color: #4caf50; }
+    .toast-error { border-left-color: #e53935; }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Custom Theme Date Input & Calendar Popup */
+    .custom-date-field-group {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .custom-date-input {
+      cursor: pointer;
+      background-color: var(--input-bg);
+      color: var(--text-light);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0 34px 0 12px !important;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      width: 100%;
+      height: 40px;
+    }
+
+    .custom-date-input:focus,
+    .custom-date-input:hover {
+      border-color: var(--scarlet);
+      outline: none;
+    }
+
+    .btn-cal-icon {
+      position: absolute;
+      right: 6px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.05rem;
+      padding: 4px 6px;
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+      user-select: none;
+      line-height: 1;
+    }
+
+    .btn-cal-icon:hover {
+      color: var(--scarlet);
+      transform: scale(1.15);
+    }
+
+    .rutgers-calendar-popup {
+      position: absolute;
+      z-index: 99999;
+      background: #17171c;
+      border: 1px solid #383846;
+      border-radius: var(--radius-md);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(204, 0, 51, 0.35);
+      width: 300px;
+      padding: 14px;
+      color: var(--text-light);
+      user-select: none;
+      font-family: inherit;
+      animation: calendarFadeIn 0.15s ease-out;
+    }
+
+    @keyframes calendarFadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .cal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 6px;
+    }
+
+    .cal-nav-btn {
+      background: var(--bg-dark);
+      border: 1px solid var(--border-color);
+      color: var(--text-light);
+      border-radius: var(--radius-sm);
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    .cal-nav-btn:hover {
+      border-color: var(--scarlet);
+      background: var(--scarlet-glow);
+      color: #fff;
+    }
+
+    .cal-title-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+    }
+
+    .cal-month-select, .cal-year-select {
+      background: var(--bg-dark);
+      border: 1px solid var(--border-color);
+      color: var(--text-light);
+      border-radius: var(--radius-sm);
+      padding: 4px 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+      height: 30px;
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .cal-days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+    }
+
+    .cal-day {
+      aspect-ratio: 1;
+      height: 34px;
+      width: 34px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.12s ease;
+      color: var(--text-secondary);
+      background: transparent;
+      padding: 0;
+    }
+
+    .cal-day:hover {
+      background: #23232c;
+      border-color: rgba(204, 0, 51, 0.45);
+      color: #fff;
+      transform: scale(1.06);
+    }
+
+    .cal-day.other-month {
+      opacity: 0.35;
+    }
+
+    .cal-day.today {
+      border-color: #ffd54f !important;
+      color: #ffd54f;
+      font-weight: 800;
+    }
+
+    .cal-day.selected {
+      background: var(--scarlet) !important;
+      color: #fff !important;
+      font-weight: 800;
+      border-color: var(--scarlet) !important;
+      box-shadow: 0 0 10px rgba(204, 0, 51, 0.55);
+    }
+
+    .cal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .cal-quick-btn {
+      background: none;
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      border-radius: var(--radius-sm);
+      font-size: 0.74rem;
+      padding: 3px 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .cal-quick-btn:hover {
+      background: #23232c;
+      border-color: var(--scarlet);
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div id="toastContainer"></div>
+
+  <!-- LOGIN VIEW -->
+  <div id="loginView" class="login-wrapper">
+    <div class="center-box">
+      <div class="login-brand">
+        <img src="../assets/RURC_Logo_Transparent.png" alt="Rutgers Climbing Logo" onerror="this.src='../assets/R.png'" />
+        <h2>QR Code Admin</h2>
+        <p>Rutgers Climbing Team Admin Portal</p>
+      </div>
+      <div id="loginError" class="warning-box hidden"></div>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="adminEmail">Admin Email</label>
+          <input type="email" id="adminEmail" placeholder="admin@rutgers.edu" required autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label for="adminPassword">Password</label>
+          <input type="password" id="adminPassword" placeholder="Enter password" required autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn btn-scarlet" style="width: 100%; height: 42px; margin-top: 6px;">
+          Sign In to QR Admin
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- DASHBOARD VIEW -->
+  <div id="dashboardView" class="wrapper hidden">
+    <header class="navbar">
+      <div class="navbar-brand">
+        <img src="../assets/RURC_Logo_Transparent.png" alt="RURC" class="navbar-logo" onerror="this.src='../assets/R.png'" />
+        <h1>QR Code Generator & Manager</h1>
+      </div>
+      <div class="navbar-actions">
+        <a href="../attendance-admin/" class="btn btn-ghost">Attendance Admin ↗</a>
+        <div class="user-pill">
+          <span class="user-dot"></span>
+          <span id="userEmail">admin@rutgers.edu</span>
+        </div>
+        <button id="logoutBtn" class="btn btn-outline">Sign Out</button>
+      </div>
+    </header>
+
+    <div class="grid-layout">
+      <!-- CREATE QR PANEL -->
+      <section class="panel">
+        <div class="panel-title">Create New QR Code</div>
+        <form id="createQrForm">
+          <div class="form-group">
+            <label for="qrLabelInput">Label / Name *</label>
+            <input type="text" id="qrLabelInput" placeholder="e.g. Practice Check-In, Instagram, Waiver..." required />
+          </div>
+
+          <div class="form-group">
+            <label for="qrUrlInput">Target Link (Any URL) *</label>
+            <input type="text" id="qrUrlInput" placeholder="https://google.com or google.com" required />
+          </div>
+
+          <div class="form-group">
+            <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer;">
+              <input type="checkbox" id="qrHasExpiry" style="width: 16px; height: 16px; accent-color: var(--scarlet);" />
+              <span>Set Expiration Date & Time</span>
+            </label>
+          </div>
+
+          <div class="form-group hidden" id="expiryDateGroup">
+            <div style="display: grid; grid-template-columns: 1fr 125px; gap: 10px;">
+              <div>
+                <label for="qrExpireDateInput">Expiration Date *</label>
+                <div class="custom-date-field-group">
+                  <input type="text" id="qrExpireDateInput" class="custom-date-input" readonly placeholder="YYYY-MM-DD" />
+                  <button type="button" class="btn-cal-icon" data-for="qrExpireDateInput" title="Open Calendar">📅</button>
+                </div>
+              </div>
+              <div>
+                <label for="qrExpireTimeInput">Time</label>
+                <input type="time" id="qrExpireTimeInput" value="23:59" style="height: 40px;" />
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-box" id="livePreviewBox">
+            <span style="color: #666; font-size: 0.85rem;">Enter a URL to preview QR code</span>
+          </div>
+
+          <div style="display: flex; gap: 8px;">
+            <button type="submit" class="btn btn-scarlet" style="flex: 1; height: 40px;">
+              Save QR Code
+            </button>
+            <button type="button" id="btnDownloadPreview" class="btn btn-outline" style="height: 40px;" disabled title="Download preview PNG">
+              ⬇ PNG
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- SAVED QR CODES LIST -->
+      <section class="panel">
+        <div class="panel-title">
+          <span>Saved QR Codes (<span id="qrCount">0</span>)</span>
+          <div style="display: flex; gap: 8px; align-items: center;">
+            <input type="text" id="qrSearchInput" placeholder="Search QR codes..." style="height: 34px; width: 200px; font-size: 0.82rem;" />
+            <button type="button" id="btnRefreshQrs" class="btn btn-outline btn-sm" style="height: 34px;" title="Refresh">⟳</button>
+          </div>
+        </div>
+
+        <div id="qrGrid" class="qr-grid">
+          <div class="empty-state">Loading saved QR codes...</div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      getDocs,
+      updateDoc,
+      deleteDoc,
+      doc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDIIbSN2nBnpf946yLNCS9vfq41dWb-w2I",
+      authDomain: "tryouts-scoring.firebaseapp.com",
+      projectId: "tryouts-scoring",
+      storageBucket: "tryouts-scoring.firebasestorage.app",
+      messagingSenderId: "56954072644",
+      appId: "1:56954072644:web:5c95da0c0edf35be649611"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+
+    let savedQrs = [];
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      toast.className = `toast toast-${type}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 3200);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function formatTimestamp(ts) {
+      if (!ts) return "Just now";
+      try {
+        const d = typeof ts.toDate === "function" ? ts.toDate() : new Date(ts);
+        return d.toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" });
+      } catch {
+        return String(ts);
+      }
+    }
+
+    function sanitizeFilename(name) {
+      return (name || "qr_code").replace(/[^a-zA-Z0-9_-]+/g, "_").replace(/^_+|_+$/g, "") || "qr_code";
+    }
+
+    function normalizeUrl(raw) {
+      const val = (raw || "").trim();
+      if (!val) return "";
+      if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(val)) return val;
+      return `https://${val}`;
+    }
+
+    function renderQrToCanvas(canvas, text, targetSize = 170, quietZoneModules = 2) {
+      if (typeof window.qrcode !== "function") {
+        throw new Error("QR library not loaded");
+      }
+      const qr = window.qrcode(0, "M");
+      qr.addData(text);
+      qr.make();
+      const count = qr.getModuleCount();
+      const totalModules = count + quietZoneModules * 2;
+      const cellSize = Math.max(2, Math.floor(targetSize / totalModules));
+      const actualSize = cellSize * totalModules;
+
+      canvas.width = actualSize;
+      canvas.height = actualSize;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, actualSize, actualSize);
+      ctx.fillStyle = "#000000";
+      for (let r = 0; r < count; r++) {
+        for (let c = 0; c < count; c++) {
+          if (qr.isDark(r, c)) {
+            ctx.fillRect((c + quietZoneModules) * cellSize, (r + quietZoneModules) * cellSize, cellSize, cellSize);
+          }
+        }
+      }
+    }
+
+    function downloadQrPng(url, label) {
+      try {
+        const finalUrl = normalizeUrl(url);
+        const canvas = document.createElement("canvas");
+        renderQrToCanvas(canvas, finalUrl, 600, 3);
+        const dataUrl = canvas.toDataURL("image/png");
+        const a = document.createElement("a");
+        a.href = dataUrl;
+        a.download = `QR_${sanitizeFilename(label)}.png`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast(`Downloaded QR_${sanitizeFilename(label)}.png`, "success");
+      } catch (err) {
+        console.error("QR download error:", err);
+        showToast("Failed to generate QR PNG", "error");
+      }
+    }
+
+    // Auth
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        document.getElementById("loginView").classList.add("hidden");
+        document.getElementById("dashboardView").classList.remove("hidden");
+        document.getElementById("userEmail").textContent = user.email || "Admin";
+        loadQrCodes();
+      } else {
+        document.getElementById("loginView").classList.remove("hidden");
+        document.getElementById("dashboardView").classList.add("hidden");
+      }
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("adminEmail").value.trim();
+      const pass = document.getElementById("adminPassword").value;
+      const errBox = document.getElementById("loginError");
+      errBox.classList.add("hidden");
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        showToast("Signed in", "success");
+      } catch {
+        errBox.textContent = "Invalid credentials. Please check your email and password.";
+        errBox.classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      signOut(auth).then(() => showToast("Signed out", "info"));
+    });
+
+    // ── Rutgers Theme Calendar Popup ──
+    function getTodayString() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    }
+
+    class RutgersCalendar {
+      constructor() {
+        this.activeInput = null;
+        this.currentYear = new Date().getFullYear();
+        this.currentMonth = new Date().getMonth();
+        this.selectedDateStr = "";
+        this.popup = document.createElement("div");
+        this.popup.id = "rutgersCalendarPopup";
+        this.popup.className = "rutgers-calendar-popup hidden";
+        document.body.appendChild(this.popup);
+        this.bindGlobalEvents();
+      }
+
+      open(inputEl) {
+        if (!inputEl) return;
+        this.activeInput = inputEl;
+        let d = new Date();
+        if (inputEl.value && /^\d{4}-\d{2}-\d{2}$/.test(inputEl.value)) {
+          const parts = inputEl.value.split("-");
+          d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        }
+        this.currentYear = d.getFullYear();
+        this.currentMonth = d.getMonth();
+        this.selectedDateStr = inputEl.value || "";
+        this.render();
+        this.position(inputEl);
+        this.popup.classList.remove("hidden");
+      }
+
+      close() {
+        this.popup.classList.add("hidden");
+        this.activeInput = null;
+      }
+
+      isOpen() {
+        return !this.popup.classList.contains("hidden");
+      }
+
+      position(targetEl) {
+        const rect = targetEl.getBoundingClientRect();
+        const popupHeight = 345;
+        const popupWidth = 300;
+        let top = rect.bottom + window.scrollY + 6;
+        let left = rect.left + window.scrollX;
+
+        if (left + popupWidth > window.innerWidth - 12) {
+          left = Math.max(12, window.innerWidth - popupWidth - 12 + window.scrollX);
+        }
+        if (rect.bottom + popupHeight > window.innerHeight && rect.top > popupHeight) {
+          top = rect.top + window.scrollY - popupHeight - 6;
+        }
+        this.popup.style.top = `${Math.max(10, top)}px`;
+        this.popup.style.left = `${Math.max(10, left)}px`;
+      }
+
+      selectDate(year, month, day) {
+        const dateStr = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+        if (this.activeInput) {
+          this.activeInput.value = dateStr;
+          this.activeInput.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        this.close();
+      }
+
+      render() {
+        const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+        const firstDayIndex = new Date(this.currentYear, this.currentMonth, 1).getDay();
+        const totalDaysInMonth = new Date(this.currentYear, this.currentMonth + 1, 0).getDate();
+        const prevMonthDays = new Date(this.currentYear, this.currentMonth, 0).getDate();
+        const todayStr = getTodayString();
+
+        const monthOptions = months.map((m, idx) => `<option value="${idx}" ${idx === this.currentMonth ? "selected" : ""}>${m}</option>`).join("");
+        let yearOptions = "";
+        for (let y = 2024; y <= 2032; y++) {
+          yearOptions += `<option value="${y}" ${y === this.currentYear ? "selected" : ""}>${y}</option>`;
+        }
+
+        let daysHtml = "";
+        for (let x = firstDayIndex; x > 0; x--) {
+          const prevD = prevMonthDays - x + 1;
+          const prevM = this.currentMonth === 0 ? 11 : this.currentMonth - 1;
+          const prevY = this.currentMonth === 0 ? this.currentYear - 1 : this.currentYear;
+          daysHtml += `<button type="button" class="cal-day other-month" data-year="${prevY}" data-month="${prevM}" data-day="${prevD}">${prevD}</button>`;
+        }
+        for (let d = 1; d <= totalDaysInMonth; d++) {
+          const dtStr = `${this.currentYear}-${String(this.currentMonth + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+          let cls = "cal-day";
+          if (dtStr === this.selectedDateStr) cls += " selected";
+          if (dtStr === todayStr) cls += " today";
+          daysHtml += `<button type="button" class="${cls}" data-year="${this.currentYear}" data-month="${this.currentMonth}" data-day="${d}">${d}</button>`;
+        }
+        const totalCells = firstDayIndex + totalDaysInMonth;
+        const nextDays = totalCells % 7 === 0 ? 0 : 7 - (totalCells % 7);
+        for (let n = 1; n <= nextDays; n++) {
+          const nextM = this.currentMonth === 11 ? 0 : this.currentMonth + 1;
+          const nextY = this.currentMonth === 11 ? this.currentYear + 1 : this.currentYear;
+          daysHtml += `<button type="button" class="cal-day other-month" data-year="${nextY}" data-month="${nextM}" data-day="${n}">${n}</button>`;
+        }
+
+        this.popup.innerHTML = `
+          <div class="cal-header">
+            <button type="button" class="cal-nav-btn" id="calPrevMonthBtn">‹</button>
+            <div class="cal-title-group">
+              <select class="cal-month-select" id="calMonthSelect">${monthOptions}</select>
+              <select class="cal-year-select" id="calYearSelect">${yearOptions}</select>
+            </div>
+            <button type="button" class="cal-nav-btn" id="calNextMonthBtn">›</button>
+          </div>
+          <div class="cal-weekdays">
+            <div>Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div>
+          </div>
+          <div class="cal-days-grid" id="calDaysGrid">${daysHtml}</div>
+          <div class="cal-footer">
+            <button type="button" class="cal-quick-btn" id="calQuickToday">Today</button>
+            <button type="button" class="cal-quick-btn" id="calCloseBtn" style="color: var(--text-light); font-weight: 600;">Close</button>
+          </div>
+        `;
+
+        this.popup.querySelector("#calPrevMonthBtn").addEventListener("click", (e) => {
+          e.stopPropagation();
+          this.currentMonth--;
+          if (this.currentMonth < 0) { this.currentMonth = 11; this.currentYear--; }
+          this.render();
+        });
+        this.popup.querySelector("#calNextMonthBtn").addEventListener("click", (e) => {
+          e.stopPropagation();
+          this.currentMonth++;
+          if (this.currentMonth > 11) { this.currentMonth = 0; this.currentYear++; }
+          this.render();
+        });
+        this.popup.querySelector("#calMonthSelect").addEventListener("change", (e) => {
+          e.stopPropagation();
+          this.currentMonth = Number(e.target.value);
+          this.render();
+        });
+        this.popup.querySelector("#calYearSelect").addEventListener("change", (e) => {
+          e.stopPropagation();
+          this.currentYear = Number(e.target.value);
+          this.render();
+        });
+        this.popup.querySelector("#calQuickToday").addEventListener("click", (e) => {
+          e.stopPropagation();
+          const now = new Date();
+          this.selectDate(now.getFullYear(), now.getMonth(), now.getDate());
+        });
+        this.popup.querySelector("#calCloseBtn").addEventListener("click", (e) => {
+          e.stopPropagation();
+          this.close();
+        });
+        this.popup.querySelector("#calDaysGrid").addEventListener("click", (e) => {
+          const dayBtn = e.target.closest(".cal-day");
+          if (!dayBtn) return;
+          e.stopPropagation();
+          this.selectDate(Number(dayBtn.getAttribute("data-year")), Number(dayBtn.getAttribute("data-month")), Number(dayBtn.getAttribute("data-day")));
+        });
+      }
+
+      bindGlobalEvents() {
+        document.addEventListener("click", (e) => {
+          if (!this.isOpen()) return;
+          if (this.popup.contains(e.target)) return;
+          if (this.activeInput && (e.target === this.activeInput || this.activeInput.contains(e.target))) return;
+          if (e.target.closest(".btn-cal-icon")) return;
+          this.close();
+        });
+        window.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && this.isOpen()) this.close();
+        });
+        window.addEventListener("resize", () => {
+          if (this.isOpen() && this.activeInput) this.position(this.activeInput);
+        });
+      }
+    }
+
+    const rutgersCal = new RutgersCalendar();
+
+    document.addEventListener("click", (e) => {
+      const iconBtn = e.target.closest(".btn-cal-icon");
+      if (iconBtn) {
+        e.stopPropagation();
+        const targetInput = document.getElementById(iconBtn.getAttribute("data-for"));
+        if (targetInput) rutgersCal.open(targetInput);
+        return;
+      }
+      const dateInput = e.target.closest(".custom-date-input");
+      if (dateInput) {
+        e.stopPropagation();
+        rutgersCal.open(dateInput);
+      }
+    });
+
+    // Live preview
+    const qrLabelInput = document.getElementById("qrLabelInput");
+    const qrUrlInput = document.getElementById("qrUrlInput");
+    const qrHasExpiry = document.getElementById("qrHasExpiry");
+    const expiryDateGroup = document.getElementById("expiryDateGroup");
+    const qrExpireDateInput = document.getElementById("qrExpireDateInput");
+    const qrExpireTimeInput = document.getElementById("qrExpireTimeInput");
+    const livePreviewBox = document.getElementById("livePreviewBox");
+    const btnDownloadPreview = document.getElementById("btnDownloadPreview");
+
+    qrHasExpiry.addEventListener("change", () => {
+      expiryDateGroup.classList.toggle("hidden", !qrHasExpiry.checked);
+      if (qrHasExpiry.checked && !qrExpireDateInput.value) {
+        qrExpireDateInput.value = getTodayString();
+      }
+    });
+
+    function updateLivePreview() {
+      const url = normalizeUrl(qrUrlInput.value);
+      if (!url) {
+        livePreviewBox.innerHTML = `<span style="color: var(--text-muted); font-size: 0.85rem;">Enter a URL to preview QR code</span>`;
+        btnDownloadPreview.disabled = true;
+        return;
+      }
+      try {
+        const canvas = document.createElement("canvas");
+        renderQrToCanvas(canvas, url, 170, 2);
+        livePreviewBox.innerHTML = "";
+        livePreviewBox.appendChild(canvas);
+        btnDownloadPreview.disabled = false;
+      } catch (err) {
+        console.error("Preview QR error:", err);
+        livePreviewBox.innerHTML = `<span style="color: var(--danger-red-text); font-size: 0.85rem;">Could not generate QR code</span>`;
+        btnDownloadPreview.disabled = true;
+      }
+    }
+
+    qrUrlInput.addEventListener("input", updateLivePreview);
+
+    btnDownloadPreview.addEventListener("click", () => {
+      const url = normalizeUrl(qrUrlInput.value);
+      if (!url) return;
+      downloadQrPng(url, qrLabelInput.value.trim() || "preview");
+    });
+
+    // Save QR Code
+    document.getElementById("createQrForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const label = qrLabelInput.value.trim();
+      const url = normalizeUrl(qrUrlInput.value);
+      const hasExpiry = qrHasExpiry.checked;
+      const expDate = qrExpireDateInput.value.trim();
+      const expTime = qrExpireTimeInput.value || "23:59";
+
+      if (hasExpiry && !expDate) {
+        showToast("Please select an expiration date", "error");
+        return;
+      }
+      const expiresAt = hasExpiry ? `${expDate}T${expTime}` : null;
+
+      if (!label || !url) return;
+
+      try {
+        const docRef = await addDoc(collection(db, "submissions"), {
+          type: "qr_code",
+          label,
+          url,
+          doesExpire: hasExpiry,
+          expiresAt: expiresAt || null,
+          createdAt: serverTimestamp(),
+          createdAtIso: new Date().toISOString()
+        });
+
+        if (hasExpiry) {
+          const gateUrl = new URL(`../qr/?id=${docRef.id}`, window.location.href).href;
+          await updateDoc(doc(db, "submissions", docRef.id), { qrScanUrl: gateUrl });
+        }
+
+        showToast(`Saved QR code "${label}"`, "success");
+        document.getElementById("createQrForm").reset();
+        qrExpireTimeInput.value = "23:59";
+        expiryDateGroup.classList.add("hidden");
+        updateLivePreview();
+        await loadQrCodes();
+      } catch (err) {
+        console.error("Save QR error:", err);
+        showToast("Error saving QR code", "error");
+      }
+    });
+
+    // Load & Render QR Codes
+    async function loadQrCodes() {
+      const grid = document.getElementById("qrGrid");
+      try {
+        const snap = await getDocs(collection(db, "submissions"));
+        savedQrs = [];
+        snap.forEach(d => {
+          const data = d.data();
+          if (data.type === "qr_code") {
+            savedQrs.push({ id: d.id, ...data });
+          }
+        });
+
+        savedQrs.sort((a, b) => {
+          const tA = a.createdAtIso || "";
+          const tB = b.createdAtIso || "";
+          return tB.localeCompare(tA);
+        });
+
+        renderQrGrid();
+      } catch (err) {
+        console.error("Load QR codes error:", err);
+        grid.innerHTML = `<div class="empty-state">Error loading QR codes.</div>`;
+      }
+    }
+
+    async function renderQrGrid() {
+      const grid = document.getElementById("qrGrid");
+      const search = (document.getElementById("qrSearchInput").value || "").trim().toLowerCase();
+
+      const filtered = savedQrs.filter(q => {
+        if (!search) return true;
+        return (q.label || "").toLowerCase().includes(search) || (q.url || "").toLowerCase().includes(search);
+      });
+
+      document.getElementById("qrCount").textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">No QR codes found. Create one on the left!</div>`;
+        return;
+      }
+
+      const nowMs = Date.now();
+      grid.innerHTML = filtered.map(q => {
+        const createdText = formatTimestamp(q.createdAt || q.createdAtIso);
+        let statusBadge = `<span class="status-pill never">Never Expires</span>`;
+        let expiryLine = `Expiration: Does not expire`;
+
+        if (q.doesExpire && q.expiresAt) {
+          const expDate = new Date(q.expiresAt);
+          const isExpired = expDate.getTime() < nowMs;
+          const expFormatted = expDate.toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" });
+          statusBadge = isExpired
+            ? `<span class="status-pill expired">Expired</span>`
+            : `<span class="status-pill active">Expires ${escapeHtml(expFormatted)}</span>`;
+          expiryLine = `Expires: ${escapeHtml(expFormatted)}`;
+        }
+
+        return `
+          <div class="qr-card">
+            <div class="qr-card-top">
+              <div class="qr-thumb" id="qrThumb_${escapeHtml(q.id)}"></div>
+              <div class="qr-info">
+                <div class="qr-name">${escapeHtml(q.label)}</div>
+                <a href="${escapeHtml(q.url)}" target="_blank" rel="noopener noreferrer" class="qr-url">${escapeHtml(q.url)}</a>
+                <div class="qr-meta">
+                  <span>Created: ${escapeHtml(createdText)}</span>
+                  <span>${expiryLine}</span>
+                </div>
+                ${statusBadge}
+              </div>
+            </div>
+            <div class="qr-card-actions">
+              <button type="button" class="btn btn-scarlet btn-sm" onclick="window.handleDownloadQr('${escapeHtml(q.id)}')">⬇ Download PNG</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="window.handleCopyQrUrl('${escapeHtml(q.id)}')">Copy Link</button>
+              <button type="button" class="btn btn-danger btn-sm" style="margin-left: auto;" onclick="window.handleDeleteQr('${escapeHtml(q.id)}')">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Render thumbnail canvases
+      for (const q of filtered) {
+        const thumbEl = document.getElementById(`qrThumb_${q.id}`);
+        const scanTarget = (q.doesExpire && q.qrScanUrl) ? q.qrScanUrl : normalizeUrl(q.url);
+        if (thumbEl && scanTarget) {
+          try {
+            const canvas = document.createElement("canvas");
+            renderQrToCanvas(canvas, scanTarget, 76, 1);
+            thumbEl.appendChild(canvas);
+          } catch {}
+        }
+      }
+    }
+
+    window.handleDownloadQr = (id) => {
+      const q = savedQrs.find(item => item.id === id);
+      if (q) {
+        const scanTarget = (q.doesExpire && q.qrScanUrl) ? q.qrScanUrl : q.url;
+        downloadQrPng(scanTarget, q.label);
+      }
+    };
+
+    window.handleCopyQrUrl = async (id) => {
+      const q = savedQrs.find(item => item.id === id);
+      if (!q) return;
+      try {
+        await navigator.clipboard.writeText(q.url);
+        showToast("Copied link!", "success");
+      } catch {
+        showToast("Failed to copy link", "error");
+      }
+    };
+
+    window.handleDeleteQr = async (id) => {
+      const q = savedQrs.find(item => item.id === id);
+      if (!q || !confirm(`Delete QR code "${q.label}"?`)) return;
+      try {
+        await deleteDoc(doc(db, "submissions", id));
+        showToast(`Deleted "${q.label}"`, "info");
+        await loadQrCodes();
+      } catch (err) {
+        console.error("Delete QR error:", err);
+        showToast("Error deleting QR code", "error");
+      }
+    };
+
+    document.getElementById("qrSearchInput").addEventListener("input", renderQrGrid);
+    document.getElementById("btnRefreshQrs").addEventListener("click", loadQrCodes);
+  </script>
+</body>
+</html>

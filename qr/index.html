@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rutgers Climbing — Redirecting</title>
+  <link rel="icon" type="image/png" href="../assets/R.png" />
+  <style>
+    :root {
+      --bg-dark: #0f0f12;
+      --card-bg: #1c1c22;
+      --scarlet: #cc0033;
+      --text-light: #f4f4f6;
+      --text-muted: #8b8b97;
+      --border-color: #2c2c35;
+      --danger-red-text: #ff8a80;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-dark);
+      background-image: radial-gradient(circle at 50% 0%, rgba(204, 0, 51, 0.1) 0%, transparent 55%);
+      color: var(--text-light);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 420px;
+      padding: 32px 26px;
+      text-align: center;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.65);
+    }
+
+    .logo {
+      height: 56px;
+      margin-bottom: 18px;
+      object-fit: contain;
+    }
+
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid rgba(255, 255, 255, 0.15);
+      border-top-color: var(--scarlet);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      margin: 0 auto 16px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .expired-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(198, 40, 40, 0.18);
+      border: 1px solid rgba(198, 40, 40, 0.45);
+      color: var(--danger-red-text);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="statusCard">
+    <img src="../assets/RURC_Logo_Transparent.png" alt="Rutgers Climbing Team" class="logo" onerror="this.src='../assets/R.png'" />
+    <div class="spinner" id="spinner"></div>
+    <h1 id="statusTitle">Checking Link...</h1>
+    <p id="statusDesc">Please wait while we verify this QR code.</p>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDIIbSN2nBnpf946yLNCS9vfq41dWb-w2I",
+      authDomain: "tryouts-scoring.firebaseapp.com",
+      projectId: "tryouts-scoring",
+      storageBucket: "tryouts-scoring.firebasestorage.app",
+      messagingSenderId: "56954072644",
+      appId: "1:56954072644:web:5c95da0c0edf35be649611"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const spinner = document.getElementById("spinner");
+    const titleEl = document.getElementById("statusTitle");
+    const descEl = document.getElementById("statusDesc");
+    const cardEl = document.getElementById("statusCard");
+
+    function showBlocked(badgeText, title, desc) {
+      spinner.style.display = "none";
+      const badge = document.createElement("div");
+      badge.className = "expired-badge";
+      badge.textContent = badgeText;
+      cardEl.insertBefore(badge, titleEl);
+      titleEl.textContent = title;
+      descEl.textContent = desc;
+    }
+
+    async function handleRedirect() {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("id");
+
+      if (!id) {
+        showBlocked("Invalid Link", "QR Code Not Found", "This QR code is missing a valid link identifier.");
+        return;
+      }
+
+      try {
+        const snap = await getDoc(doc(db, "submissions", id));
+        if (!snap.exists()) {
+          showBlocked("Disabled", "QR Code Not Found", "This QR code has been deleted or disabled by an admin.");
+          return;
+        }
+
+        const data = snap.data();
+        if (data.type !== "qr_code" || !data.url) {
+          showBlocked("Invalid", "Invalid QR Code", "This QR code does not point to a valid destination.");
+          return;
+        }
+
+        if (data.doesExpire && data.expiresAt) {
+          const expTime = new Date(data.expiresAt).getTime();
+          if (!Number.isNaN(expTime) && Date.now() >= expTime) {
+            const expFormatted = new Date(data.expiresAt).toLocaleString("en-US", {
+              month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit"
+            });
+            showBlocked("Expired", "This QR Code Has Expired", `Access to this link expired on ${expFormatted}.`);
+            return;
+          }
+        }
+
+        // Valid and not expired — redirect immediately
+        window.location.replace(data.url);
+      } catch (err) {
+        console.error("QR redirect error:", err);
+        showBlocked("Access Error", "Unable to Verify QR Code", "Could not verify this QR code's status. Please try again later.");
+      }
+    }
+
+    handleRedirect();
+  </script>
+</body>
+</html>
