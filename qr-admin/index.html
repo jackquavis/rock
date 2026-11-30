@@ -347,11 +347,52 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .qr-thumb:hover {
+      transform: scale(1.06);
+      box-shadow: 0 0 0 2px var(--scarlet);
     }
 
     .qr-thumb canvas {
       width: 76px !important;
       height: 76px !important;
+    }
+
+    /* QR Zoom Modal */
+    .qr-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      padding: 20px;
+    }
+
+    .qr-modal-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .qr-modal-canvas-wrap {
+      background: #fff;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 14px 0;
     }
 
     .qr-info {
@@ -778,6 +819,35 @@
           <div class="empty-state">Loading saved QR codes...</div>
         </div>
       </section>
+    </div>
+  </div>
+
+  <!-- QR ZOOM MODAL -->
+  <div id="qrZoomModal" class="qr-modal-overlay hidden">
+    <div class="qr-modal-box">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+        <h3 id="qrZoomTitle" style="font-size: 1.05rem; font-weight: 700; text-align: left; word-break: break-word;">QR Code</h3>
+        <button type="button" id="btnCloseQrZoom" class="btn btn-outline btn-sm" style="height: 30px; padding: 0 10px;">✕</button>
+      </div>
+
+      <div class="qr-modal-canvas-wrap" id="qrZoomCanvasWrap"></div>
+
+      <div style="text-align: left; font-size: 0.78rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; background: var(--bg-elevated); padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+        <div>
+          <strong style="color: var(--text-secondary);">Target Link:</strong>
+          <a id="qrZoomTargetLink" href="#" target="_blank" rel="noopener noreferrer" style="color: #90caf9; word-break: break-all;"></a>
+        </div>
+        <div id="qrZoomActualRow" class="hidden">
+          <strong style="color: var(--text-secondary);">QR Encoded Link:</strong>
+          <a id="qrZoomActualLink" href="#" target="_blank" rel="noopener noreferrer" style="color: #ffd54f; word-break: break-all;"></a>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
+        <button type="button" id="btnQrZoomDownload" class="btn btn-scarlet btn-sm">⬇ Download PNG</button>
+        <button type="button" id="btnQrZoomCopyActual" class="btn btn-outline btn-sm">Copy QR Link</button>
+        <button type="button" id="btnQrZoomCopyTarget" class="btn btn-outline btn-sm">Copy Target</button>
+      </div>
     </div>
   </div>
 
@@ -1278,13 +1348,15 @@
           expiryLine = `Expires: ${escapeHtml(expFormatted)}`;
         }
 
+        const hasGateLink = Boolean(q.doesExpire && q.qrScanUrl);
         return `
           <div class="qr-card">
             <div class="qr-card-top">
-              <div class="qr-thumb" id="qrThumb_${escapeHtml(q.id)}"></div>
+              <div class="qr-thumb" id="qrThumb_${escapeHtml(q.id)}" onclick="window.openQrZoom('${escapeHtml(q.id)}')" title="Click to enlarge QR code"></div>
               <div class="qr-info">
                 <div class="qr-name">${escapeHtml(q.label)}</div>
-                <a href="${escapeHtml(q.url)}" target="_blank" rel="noopener noreferrer" class="qr-url">${escapeHtml(q.url)}</a>
+                <a href="${escapeHtml(q.url)}" target="_blank" rel="noopener noreferrer" class="qr-url" title="Target link">${escapeHtml(q.url)}</a>
+                ${hasGateLink ? `<a href="${escapeHtml(q.qrScanUrl)}" target="_blank" rel="noopener noreferrer" class="qr-url" style="color: #ffd54f; font-size: 0.72rem;" title="Actual QR encoded link">QR: ${escapeHtml(q.qrScanUrl)}</a>` : ""}
                 <div class="qr-meta">
                   <span>Created: ${escapeHtml(createdText)}</span>
                   <span>${expiryLine}</span>
@@ -1293,8 +1365,9 @@
               </div>
             </div>
             <div class="qr-card-actions">
-              <button type="button" class="btn btn-scarlet btn-sm" onclick="window.handleDownloadQr('${escapeHtml(q.id)}')">⬇ Download PNG</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="window.handleCopyQrUrl('${escapeHtml(q.id)}')">Copy Link</button>
+              <button type="button" class="btn btn-scarlet btn-sm" onclick="window.handleDownloadQr('${escapeHtml(q.id)}')">⬇ PNG</button>
+              ${hasGateLink ? `<button type="button" class="btn btn-outline btn-sm" onclick="window.handleCopyQrScanUrl('${escapeHtml(q.id)}')">Copy QR Link</button>` : ""}
+              <button type="button" class="btn btn-outline btn-sm" onclick="window.handleCopyQrUrl('${escapeHtml(q.id)}')">${hasGateLink ? "Copy Target" : "Copy Link"}</button>
               <button type="button" class="btn btn-danger btn-sm" style="margin-left: auto;" onclick="window.handleDeleteQr('${escapeHtml(q.id)}')">Delete</button>
             </div>
           </div>
@@ -1315,6 +1388,60 @@
       }
     }
 
+    const qrZoomModal = document.getElementById("qrZoomModal");
+    let currentZoomQr = null;
+
+    window.openQrZoom = (id) => {
+      const q = savedQrs.find(item => item.id === id);
+      if (!q) return;
+      currentZoomQr = q;
+
+      const scanTarget = (q.doesExpire && q.qrScanUrl) ? q.qrScanUrl : normalizeUrl(q.url);
+      const hasGateLink = Boolean(q.doesExpire && q.qrScanUrl);
+
+      document.getElementById("qrZoomTitle").textContent = q.label || "QR Code";
+      const targetLinkEl = document.getElementById("qrZoomTargetLink");
+      targetLinkEl.href = q.url;
+      targetLinkEl.textContent = q.url;
+
+      const actualRow = document.getElementById("qrZoomActualRow");
+      const actualLinkEl = document.getElementById("qrZoomActualLink");
+      const btnCopyActual = document.getElementById("btnQrZoomCopyActual");
+      if (hasGateLink) {
+        actualRow.classList.remove("hidden");
+        actualLinkEl.href = q.qrScanUrl;
+        actualLinkEl.textContent = q.qrScanUrl;
+        btnCopyActual.classList.remove("hidden");
+      } else {
+        actualRow.classList.add("hidden");
+        btnCopyActual.classList.add("hidden");
+      }
+
+      const wrap = document.getElementById("qrZoomCanvasWrap");
+      wrap.innerHTML = "";
+      try {
+        const canvas = document.createElement("canvas");
+        renderQrToCanvas(canvas, scanTarget, 260, 2);
+        wrap.appendChild(canvas);
+      } catch {}
+
+      qrZoomModal.classList.remove("hidden");
+    };
+
+    document.getElementById("btnCloseQrZoom").addEventListener("click", () => qrZoomModal.classList.add("hidden"));
+    qrZoomModal.addEventListener("click", (e) => {
+      if (e.target === qrZoomModal) qrZoomModal.classList.add("hidden");
+    });
+    document.getElementById("btnQrZoomDownload").addEventListener("click", () => {
+      if (currentZoomQr) window.handleDownloadQr(currentZoomQr.id);
+    });
+    document.getElementById("btnQrZoomCopyActual").addEventListener("click", () => {
+      if (currentZoomQr) window.handleCopyQrScanUrl(currentZoomQr.id);
+    });
+    document.getElementById("btnQrZoomCopyTarget").addEventListener("click", () => {
+      if (currentZoomQr) window.handleCopyQrUrl(currentZoomQr.id);
+    });
+
     window.handleDownloadQr = (id) => {
       const q = savedQrs.find(item => item.id === id);
       if (q) {
@@ -1323,12 +1450,24 @@
       }
     };
 
+    window.handleCopyQrScanUrl = async (id) => {
+      const q = savedQrs.find(item => item.id === id);
+      if (!q) return;
+      const scanTarget = (q.doesExpire && q.qrScanUrl) ? q.qrScanUrl : q.url;
+      try {
+        await navigator.clipboard.writeText(scanTarget);
+        showToast("Copied QR encoded link!", "success");
+      } catch {
+        showToast("Failed to copy link", "error");
+      }
+    };
+
     window.handleCopyQrUrl = async (id) => {
       const q = savedQrs.find(item => item.id === id);
       if (!q) return;
       try {
         await navigator.clipboard.writeText(q.url);
-        showToast("Copied link!", "success");
+        showToast("Copied target link!", "success");
       } catch {
         showToast("Failed to copy link", "error");
       }
