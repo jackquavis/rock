@@ -2157,9 +2157,69 @@
       [{ grade: "5.6", pts: 5 }, { grade: "5.7", pts: 10 }, { grade: "5.8", pts: 15 }, { grade: "5.9", pts: 20 }, { grade: "5.10-", pts: 25 }, { grade: "5.10+", pts: 35 }, { grade: "5.11-", pts: 50 }, { grade: "5.11+", pts: 65 }].forEach(i => addTopRopeBox(i.grade, i.pts));
     }
 
+    // ── Admin Session Expiration (1 hour inactivity / 8 hours max) ──
+    const SESSION_LOGIN_KEY = "rurc_admin_login_at";
+    const SESSION_ACTIVE_KEY = "rurc_admin_last_active";
+    const IDLE_TIMEOUT_MS = 60 * 60 * 1000;
+    const MAX_SESSION_MS = 8 * 60 * 60 * 1000;
+    let sessionInterval = null;
+
+    function recordAdminLoginTimestamp() {
+      const now = String(Date.now());
+      localStorage.setItem(SESSION_LOGIN_KEY, now);
+      localStorage.setItem(SESSION_ACTIVE_KEY, now);
+    }
+
+    function clearAdminLoginTimestamps() {
+      localStorage.removeItem(SESSION_LOGIN_KEY);
+      localStorage.removeItem(SESSION_ACTIVE_KEY);
+    }
+
+    function touchAdminActivity() {
+      if (auth.currentUser && localStorage.getItem(SESSION_LOGIN_KEY)) {
+        localStorage.setItem(SESSION_ACTIVE_KEY, String(Date.now()));
+      }
+    }
+
+    function isAdminSessionExpired() {
+      const loginAt = Number(localStorage.getItem(SESSION_LOGIN_KEY) || "0");
+      const lastActive = Number(localStorage.getItem(SESSION_ACTIVE_KEY) || "0");
+      if (!loginAt || !lastActive) return true;
+      const now = Date.now();
+      return (now - lastActive > IDLE_TIMEOUT_MS) || (now - loginAt > MAX_SESSION_MS);
+    }
+
+    let lastActivityTouch = 0;
+    ["click", "keydown", "touchstart"].forEach(evt => {
+      window.addEventListener(evt, () => {
+        const now = Date.now();
+        if (now - lastActivityTouch > 15000) {
+          lastActivityTouch = now;
+          touchAdminActivity();
+        }
+      }, { passive: true });
+    });
+
     // Require authentication for both the admin dashboard and any snapshot view (contains PII)
-    onAuthStateChanged(auth, (user) => {
+    onAuthStateChanged(auth, async (user) => {
       if (user) {
+        if (isAdminSessionExpired()) {
+          clearAdminLoginTimestamps();
+          await signOut(auth);
+          showToast("Session expired. Please sign in again.", "info");
+          return;
+        }
+        touchAdminActivity();
+        if (sessionInterval) clearInterval(sessionInterval);
+        sessionInterval = setInterval(async () => {
+          if (auth.currentUser && isAdminSessionExpired()) {
+            clearInterval(sessionInterval);
+            clearAdminLoginTimestamps();
+            await signOut(auth);
+            showToast("Session expired due to inactivity.", "info");
+          }
+        }, 30000);
+
         document.getElementById("loginView").classList.add("hidden");
         document.getElementById("dashboardView").classList.remove("hidden");
         document.getElementById("userEmail").innerText = user.email;
@@ -2169,6 +2229,7 @@
           initDashboard();
         }
       } else {
+        if (sessionInterval) clearInterval(sessionInterval);
         document.getElementById("loginView").classList.remove("hidden");
         document.getElementById("dashboardView").classList.add("hidden");
       }
@@ -2231,15 +2292,20 @@
       const errorBox = document.getElementById("loginError");
       try {
         errorBox.classList.add("hidden");
+        recordAdminLoginTimestamp();
         await signInWithEmailAndPassword(auth, email, pass);
         showToast("Signed in successfully", "success");
       } catch (err) {
+        clearAdminLoginTimestamps();
         errorBox.innerText = "Invalid credentials. Please check your email and password.";
         errorBox.classList.remove("hidden");
       }
     });
 
-    document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      clearAdminLoginTimestamps();
+      signOut(auth);
+    });
 
     async function initDashboard() {
       snapshotsList = [];
