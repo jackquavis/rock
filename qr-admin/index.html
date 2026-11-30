@@ -907,6 +907,7 @@
             <span>QR Codes</span>
             <div class="qr-view-tabs">
               <button type="button" class="qr-view-tab active" id="tabQrActive" data-qr-view="active">Active (<span id="qrActiveCount">0</span>)</button>
+              <button type="button" class="qr-view-tab" id="tabQrStatic" data-qr-view="static">Site Links (<span id="qrStaticCount">0</span>)</button>
               <button type="button" class="qr-view-tab" id="tabQrHistory" data-qr-view="history">History (<span id="qrHistoryCount">0</span>)</button>
             </div>
           </div>
@@ -987,9 +988,31 @@
     const auth = getAuth(app);
 
     let savedQrs = [];
-    let currentQrView = "active"; // "active" | "history"
+    let currentQrView = "active"; // "active" | "static" | "history"
     let pendingDeleteId = null;
     let pendingDeleteTimer = null;
+
+    const staticSitePages = [
+      { id: "static_home", label: "Home", path: "../" },
+      { id: "static_attendance", label: "Attendance Check-In", path: "../attendance/" },
+      { id: "static_links", label: "Club Links", path: "../links/" },
+      { id: "static_comp", label: "Comp Team", path: "../comp/" },
+      { id: "static_roster", label: "Roster", path: "../roster/" },
+      { id: "static_about", label: "About", path: "../about/" },
+      { id: "static_donate", label: "Donate", path: "../donate/" },
+      { id: "static_gallery", label: "Gallery", path: "../gallery/" },
+      { id: "static_sponsors", label: "Sponsors", path: "../sponsors/" },
+      { id: "static_submit", label: "Tryout Submission", path: "../submit/" }
+    ].map(item => ({
+      ...item,
+      url: new URL(item.path, window.location.href).href,
+      isStatic: true,
+      doesExpire: false
+    }));
+
+    function findQrById(id) {
+      return savedQrs.find(item => item.id === id) || staticSitePages.find(item => item.id === id);
+    }
 
     function showToast(message, type = "info", action = null) {
       const container = document.getElementById("toastContainer");
@@ -1516,23 +1539,26 @@
       const historyAll = savedQrs.filter(q => Boolean(q.deleted));
 
       document.getElementById("qrActiveCount").textContent = activeAll.length;
+      document.getElementById("qrStaticCount").textContent = staticSitePages.length;
       document.getElementById("qrHistoryCount").textContent = historyAll.length;
 
-      const sourceList = currentQrView === "history" ? historyAll : activeAll;
+      const sourceList = currentQrView === "history"
+        ? historyAll
+        : (currentQrView === "static" ? staticSitePages : activeAll);
       const filtered = sourceList.filter(q => {
         if (!search) return true;
         return (q.label || "").toLowerCase().includes(search) || (q.url || "").toLowerCase().includes(search);
       });
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">${currentQrView === "history" ? "No deleted QR codes in history." : "No active QR codes found. Create one on the left!"}</div>`;
+        grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">${currentQrView === "history" ? "No deleted QR codes in history." : (currentQrView === "static" ? "No matching site links." : "No active QR codes found. Create one on the left!")}</div>`;
         return;
       }
 
       const copyIconSvg = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
       const nowMs = Date.now();
       grid.innerHTML = filtered.map(q => {
-        const createdText = formatTimestamp(q.createdAt || q.createdAtIso);
+        const createdText = q.isStatic ? "Built-in Site Page" : formatTimestamp(q.createdAt || q.createdAtIso);
         const deletedText = q.deletedAtIso ? formatTimestamp(q.deletedAtIso) : "";
         let statusBadge = `<span class="status-pill never">Never Expires</span>`;
 
@@ -1548,16 +1574,21 @@
         const hasGateLink = Boolean(q.doesExpire && q.qrScanUrl);
         const isConfirming = pendingDeleteId === q.id;
 
-        const actionsHtml = currentQrView === "history"
-          ? `
+        let actionsHtml = "";
+        if (q.isStatic) {
+          actionsHtml = `<button type="button" class="btn btn-scarlet btn-sm" onclick="window.handleDownloadQr('${escapeHtml(q.id)}')">⬇ PNG</button>`;
+        } else if (currentQrView === "history") {
+          actionsHtml = `
             <button type="button" class="btn btn-scarlet btn-sm" onclick="window.handleRestoreQr('${escapeHtml(q.id)}')">↺ Restore</button>
             <button type="button" class="btn btn-danger btn-sm ${isConfirming ? "confirming" : ""}" style="margin-left: auto;" onclick="window.handlePermanentDeleteQr('${escapeHtml(q.id)}')">${isConfirming ? "Confirm?" : "Delete Forever"}</button>
-          `
-          : `
+          `;
+        } else {
+          actionsHtml = `
             <button type="button" class="btn btn-scarlet btn-sm" onclick="window.handleDownloadQr('${escapeHtml(q.id)}')">⬇ PNG</button>
             <button type="button" class="btn btn-outline btn-sm" onclick="window.startEditQr('${escapeHtml(q.id)}')">Edit</button>
             <button type="button" class="btn btn-danger btn-sm ${isConfirming ? "confirming" : ""}" style="margin-left: auto;" onclick="window.handleDeleteQr('${escapeHtml(q.id)}')">${isConfirming ? "Confirm?" : "Delete"}</button>
           `;
+        }
 
         return `
           <div class="qr-card">
@@ -1579,7 +1610,7 @@
                 ` : ""}
 
                 <div class="qr-meta">
-                  <span>Created: ${escapeHtml(createdText)}</span>
+                  <span>${q.isStatic ? escapeHtml(createdText) : `Created: ${escapeHtml(createdText)}`}</span>
                   ${deletedText && currentQrView === "history" ? `<span style="color: var(--danger-red-text);">Deleted: ${escapeHtml(deletedText)}</span>` : ""}
                 </div>
                 ${statusBadge}
@@ -1610,7 +1641,7 @@
     let currentZoomQr = null;
 
     window.openQrZoom = (id) => {
-      const q = savedQrs.find(item => item.id === id);
+      const q = findQrById(id);
       if (!q) return;
       currentZoomQr = q;
 
@@ -1658,7 +1689,7 @@
     });
 
     window.handleDownloadQr = (id) => {
-      const q = savedQrs.find(item => item.id === id);
+      const q = findQrById(id);
       if (q) {
         const scanTarget = (q.doesExpire && q.qrScanUrl) ? q.qrScanUrl : q.url;
         downloadQrPng(scanTarget, q.label);
@@ -1666,7 +1697,7 @@
     };
 
     window.handleCopyQrScanUrl = async (id) => {
-      const q = savedQrs.find(item => item.id === id);
+      const q = findQrById(id);
       if (!q) return;
       const scanTarget = (q.doesExpire && q.qrScanUrl) ? q.qrScanUrl : q.url;
       try {
@@ -1678,7 +1709,7 @@
     };
 
     window.handleCopyQrUrl = async (id) => {
-      const q = savedQrs.find(item => item.id === id);
+      const q = findQrById(id);
       if (!q) return;
       try {
         await navigator.clipboard.writeText(q.url);
