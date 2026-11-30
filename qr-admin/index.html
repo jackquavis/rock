@@ -408,16 +408,65 @@
       word-break: break-word;
     }
 
-    .qr-url {
-      display: block;
-      font-size: 0.78rem;
-      color: #90caf9;
-      text-decoration: none;
-      word-break: break-all;
-      margin-bottom: 6px;
+    .qr-link-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 5px;
+      flex-wrap: wrap;
     }
-    .qr-url:hover {
-      text-decoration: underline;
+
+    .qr-link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 24px;
+      min-width: 94px;
+      padding: 0 9px;
+      border-radius: var(--radius-sm);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #90caf9;
+      background: rgba(144, 202, 249, 0.06);
+      border: 1px solid rgba(144, 202, 249, 0.16);
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .qr-link-btn:hover {
+      background: rgba(144, 202, 249, 0.14);
+      border-color: rgba(144, 202, 249, 0.35);
+      color: #fff;
+    }
+
+    .qr-link-btn.qr-encoded {
+      color: var(--gold-star);
+      background: rgba(255, 202, 40, 0.06);
+      border-color: rgba(255, 202, 40, 0.18);
+    }
+    .qr-link-btn.qr-encoded:hover {
+      background: rgba(255, 202, 40, 0.14);
+      border-color: rgba(255, 202, 40, 0.35);
+      color: #fff;
+    }
+
+    .btn-icon-copy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .btn-icon-copy:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
     }
 
     .qr-meta {
@@ -425,36 +474,28 @@
       color: var(--text-muted);
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
+      margin-top: 4px;
     }
 
     .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      width: fit-content;
+      gap: 5px;
+      font-size: 0.74rem;
+      font-weight: 600;
       margin-top: 2px;
     }
 
     .status-pill.never {
-      background: rgba(46, 125, 50, 0.18);
-      border: 1px solid rgba(46, 125, 50, 0.45);
       color: var(--active-green-text);
     }
 
     .status-pill.active {
-      background: rgba(255, 202, 40, 0.16);
-      border: 1px solid rgba(255, 202, 40, 0.45);
       color: var(--gold-star);
     }
 
     .status-pill.expired {
-      background: rgba(198, 40, 40, 0.18);
-      border: 1px solid rgba(198, 40, 40, 0.45);
       color: var(--danger-red-text);
     }
 
@@ -464,6 +505,38 @@
       flex-wrap: wrap;
       padding-top: 8px;
       border-top: 1px solid var(--border-color);
+    }
+
+    .qr-view-tabs {
+      display: inline-flex;
+      background: var(--input-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .qr-view-tab {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .qr-view-tab.active {
+      background: var(--scarlet);
+      color: #fff;
+    }
+
+    .btn-danger.confirming {
+      background: #c62828;
+      border-color: #ef5350;
+      color: #fff;
     }
 
     /* Toast */
@@ -486,6 +559,25 @@
       border-radius: var(--radius-sm);
       font-size: 0.85rem;
       box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toast-undo-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffd54f;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .toast-undo-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
     }
     .toast-success { border-left-color: #4caf50; }
     .toast-error { border-left-color: #e53935; }
@@ -753,10 +845,14 @@
     </header>
 
     <div class="grid-layout">
-      <!-- CREATE QR PANEL -->
-      <section class="panel">
-        <div class="panel-title">Create New QR Code</div>
+      <!-- CREATE / EDIT QR PANEL -->
+      <section class="panel" id="qrFormPanel">
+        <div class="panel-title">
+          <span id="qrFormTitle">Create New QR Code</span>
+          <button type="button" id="btnCancelEditQr" class="btn btn-outline btn-sm hidden">Cancel Edit</button>
+        </div>
         <form id="createQrForm">
+          <input type="hidden" id="qrEditId" />
           <div class="form-group">
             <label for="qrLabelInput">Label / Name *</label>
             <input type="text" id="qrLabelInput" placeholder="e.g. Practice Check-In, Instagram, Waiver..." required />
@@ -795,7 +891,7 @@
           </div>
 
           <div style="display: flex; gap: 8px;">
-            <button type="submit" class="btn btn-scarlet" style="flex: 1; height: 40px;">
+            <button type="submit" id="btnSaveQr" class="btn btn-scarlet" style="flex: 1; height: 40px;">
               Save QR Code
             </button>
             <button type="button" id="btnDownloadPreview" class="btn btn-outline" style="height: 40px;" disabled title="Download preview PNG">
@@ -807,10 +903,16 @@
 
       <!-- SAVED QR CODES LIST -->
       <section class="panel">
-        <div class="panel-title">
-          <span>Saved QR Codes (<span id="qrCount">0</span>)</span>
+        <div class="panel-title" style="flex-wrap: wrap;">
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <span>QR Codes</span>
+            <div class="qr-view-tabs">
+              <button type="button" class="qr-view-tab active" id="tabQrActive" data-qr-view="active">Active (<span id="qrActiveCount">0</span>)</button>
+              <button type="button" class="qr-view-tab" id="tabQrHistory" data-qr-view="history">History (<span id="qrHistoryCount">0</span>)</button>
+            </div>
+          </div>
           <div style="display: flex; gap: 8px; align-items: center;">
-            <input type="text" id="qrSearchInput" placeholder="Search QR codes..." style="height: 34px; width: 200px; font-size: 0.82rem;" />
+            <input type="text" id="qrSearchInput" placeholder="Search QR codes..." style="height: 34px; width: 190px; font-size: 0.82rem;" />
             <button type="button" id="btnRefreshQrs" class="btn btn-outline btn-sm" style="height: 34px;" title="Refresh">⟳</button>
           </div>
         </div>
@@ -832,21 +934,23 @@
 
       <div class="qr-modal-canvas-wrap" id="qrZoomCanvasWrap"></div>
 
-      <div style="text-align: left; font-size: 0.78rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; background: var(--bg-elevated); padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
-        <div>
-          <strong style="color: var(--text-secondary);">Target Link:</strong>
-          <a id="qrZoomTargetLink" href="#" target="_blank" rel="noopener noreferrer" style="color: #90caf9; word-break: break-all;"></a>
+      <div style="display: flex; flex-direction: column; gap: 6px; align-items: center; margin-bottom: 14px;">
+        <div class="qr-link-row" style="margin-bottom: 0;">
+          <a id="qrZoomTargetLink" href="#" target="_blank" rel="noopener noreferrer" class="qr-link-btn">Target Link ↗</a>
+          <button type="button" id="btnQrZoomCopyTarget" class="btn-icon-copy" title="Copy Target Link">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
         </div>
-        <div id="qrZoomActualRow" class="hidden">
-          <strong style="color: var(--text-secondary);">QR Encoded Link:</strong>
-          <a id="qrZoomActualLink" href="#" target="_blank" rel="noopener noreferrer" style="color: #ffd54f; word-break: break-all;"></a>
+        <div id="qrZoomActualRow" class="qr-link-row hidden" style="margin-bottom: 0;">
+          <a id="qrZoomActualLink" href="#" target="_blank" rel="noopener noreferrer" class="qr-link-btn qr-encoded">QR Link ↗</a>
+          <button type="button" id="btnQrZoomCopyActual" class="btn-icon-copy" title="Copy QR Link">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
         </div>
       </div>
 
-      <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
+      <div style="display: flex; gap: 8px; justify-content: center;">
         <button type="button" id="btnQrZoomDownload" class="btn btn-scarlet btn-sm">⬇ Download PNG</button>
-        <button type="button" id="btnQrZoomCopyActual" class="btn btn-outline btn-sm">Copy QR Link</button>
-        <button type="button" id="btnQrZoomCopyTarget" class="btn btn-outline btn-sm">Copy Target</button>
       </div>
     </div>
   </div>
@@ -884,14 +988,46 @@
     const auth = getAuth(app);
 
     let savedQrs = [];
+    let currentQrView = "active"; // "active" | "history"
+    let pendingDeleteId = null;
+    let pendingDeleteTimer = null;
 
-    function showToast(message, type = "info") {
+    function showToast(message, type = "info", action = null) {
       const container = document.getElementById("toastContainer");
       const toast = document.createElement("div");
       toast.className = `toast toast-${type}`;
-      toast.textContent = message;
+
+      const textSpan = document.createElement("span");
+      textSpan.textContent = message;
+      toast.appendChild(textSpan);
+
+      const actionObj = typeof action === "function" ? { label: "Undo", onClick: action, clickToastToo: false } : action;
+
+      if (actionObj && typeof actionObj.onClick === "function") {
+        const actionBtn = document.createElement("button");
+        actionBtn.type = "button";
+        actionBtn.className = "toast-undo-btn";
+        actionBtn.textContent = actionObj.label || "Undo";
+        actionBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          toast.remove();
+          actionObj.onClick();
+        });
+        toast.appendChild(actionBtn);
+
+        if (actionObj.clickToastToo) {
+          toast.style.cursor = "pointer";
+          toast.addEventListener("click", () => {
+            toast.remove();
+            actionObj.onClick();
+          });
+        }
+      }
+
       container.appendChild(toast);
-      setTimeout(() => toast.remove(), 3200);
+      setTimeout(() => {
+        if (toast.parentNode) toast.remove();
+      }, actionObj ? 6000 : 3200);
     }
 
     function escapeHtml(str) {
@@ -1245,9 +1381,57 @@
       downloadQrPng(url, qrLabelInput.value.trim() || "preview");
     });
 
-    // Save QR Code
+    const qrEditIdInput = document.getElementById("qrEditId");
+    const qrFormTitle = document.getElementById("qrFormTitle");
+    const btnSaveQr = document.getElementById("btnSaveQr");
+    const btnCancelEditQr = document.getElementById("btnCancelEditQr");
+
+    function resetQrFormToCreate() {
+      document.getElementById("createQrForm").reset();
+      qrEditIdInput.value = "";
+      qrExpireTimeInput.value = "23:59";
+      expiryDateGroup.classList.add("hidden");
+      qrFormTitle.textContent = "Create New QR Code";
+      btnSaveQr.textContent = "Save QR Code";
+      btnCancelEditQr.classList.add("hidden");
+      updateLivePreview();
+    }
+
+    btnCancelEditQr.addEventListener("click", resetQrFormToCreate);
+
+    window.startEditQr = (id) => {
+      const q = savedQrs.find(item => item.id === id);
+      if (!q) return;
+
+      qrEditIdInput.value = q.id;
+      qrLabelInput.value = q.label || "";
+      qrUrlInput.value = q.url || "";
+      qrHasExpiry.checked = Boolean(q.doesExpire);
+
+      if (q.doesExpire && q.expiresAt) {
+        const parts = String(q.expiresAt).split("T");
+        qrExpireDateInput.value = parts[0] || getTodayString();
+        qrExpireTimeInput.value = parts[1] ? parts[1].slice(0, 5) : "23:59";
+        expiryDateGroup.classList.remove("hidden");
+      } else {
+        qrExpireDateInput.value = "";
+        qrExpireTimeInput.value = "23:59";
+        expiryDateGroup.classList.add("hidden");
+      }
+
+      qrFormTitle.textContent = `Edit QR: ${q.label || "Untitled"}`;
+      btnSaveQr.textContent = "Save Changes";
+      btnCancelEditQr.classList.remove("hidden");
+      updateLivePreview();
+
+      document.getElementById("qrFormPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+      qrLabelInput.focus();
+    };
+
+    // Save / Update QR Code
     document.getElementById("createQrForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const editId = qrEditIdInput.value.trim();
       const label = qrLabelInput.value.trim();
       const url = normalizeUrl(qrUrlInput.value);
       const hasExpiry = qrHasExpiry.checked;
@@ -1263,26 +1447,35 @@
       if (!label || !url) return;
 
       try {
-        const docRef = await addDoc(collection(db, "submissions"), {
-          type: "qr_code",
-          label,
-          url,
-          doesExpire: hasExpiry,
-          expiresAt: expiresAt || null,
-          createdAt: serverTimestamp(),
-          createdAtIso: new Date().toISOString()
-        });
+        if (editId) {
+          const gateUrl = hasExpiry ? new URL(`../qr/?id=${editId}`, window.location.href).href : null;
+          await updateDoc(doc(db, "submissions", editId), {
+            label,
+            url,
+            doesExpire: hasExpiry,
+            expiresAt: expiresAt || null,
+            qrScanUrl: gateUrl
+          });
+          showToast(`Updated QR code "${label}"`, "success");
+        } else {
+          const docRef = await addDoc(collection(db, "submissions"), {
+            type: "qr_code",
+            label,
+            url,
+            doesExpire: hasExpiry,
+            expiresAt: expiresAt || null,
+            createdAt: serverTimestamp(),
+            createdAtIso: new Date().toISOString()
+          });
 
-        if (hasExpiry) {
-          const gateUrl = new URL(`../qr/?id=${docRef.id}`, window.location.href).href;
-          await updateDoc(doc(db, "submissions", docRef.id), { qrScanUrl: gateUrl });
+          if (hasExpiry) {
+            const gateUrl = new URL(`../qr/?id=${docRef.id}`, window.location.href).href;
+            await updateDoc(doc(db, "submissions", docRef.id), { qrScanUrl: gateUrl });
+          }
+          showToast(`Saved QR code "${label}"`, "success");
         }
 
-        showToast(`Saved QR code "${label}"`, "success");
-        document.getElementById("createQrForm").reset();
-        qrExpireTimeInput.value = "23:59";
-        expiryDateGroup.classList.add("hidden");
-        updateLivePreview();
+        resetQrFormToCreate();
         await loadQrCodes();
       } catch (err) {
         console.error("Save QR error:", err);
@@ -1320,23 +1513,29 @@
       const grid = document.getElementById("qrGrid");
       const search = (document.getElementById("qrSearchInput").value || "").trim().toLowerCase();
 
-      const filtered = savedQrs.filter(q => {
+      const activeAll = savedQrs.filter(q => !q.deleted);
+      const historyAll = savedQrs.filter(q => Boolean(q.deleted));
+
+      document.getElementById("qrActiveCount").textContent = activeAll.length;
+      document.getElementById("qrHistoryCount").textContent = historyAll.length;
+
+      const sourceList = currentQrView === "history" ? historyAll : activeAll;
+      const filtered = sourceList.filter(q => {
         if (!search) return true;
         return (q.label || "").toLowerCase().includes(search) || (q.url || "").toLowerCase().includes(search);
       });
 
-      document.getElementById("qrCount").textContent = filtered.length;
-
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">No QR codes found. Create one on the left!</div>`;
+        grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">${currentQrView === "history" ? "No deleted QR codes in history." : "No active QR codes found. Create one on the left!"}</div>`;
         return;
       }
 
+      const copyIconSvg = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
       const nowMs = Date.now();
       grid.innerHTML = filtered.map(q => {
         const createdText = formatTimestamp(q.createdAt || q.createdAtIso);
+        const deletedText = q.deletedAtIso ? formatTimestamp(q.deletedAtIso) : "";
         let statusBadge = `<span class="status-pill never">Never Expires</span>`;
-        let expiryLine = `Expiration: Does not expire`;
 
         if (q.doesExpire && q.expiresAt) {
           const expDate = new Date(q.expiresAt);
@@ -1345,30 +1544,50 @@
           statusBadge = isExpired
             ? `<span class="status-pill expired">Expired</span>`
             : `<span class="status-pill active">Expires ${escapeHtml(expFormatted)}</span>`;
-          expiryLine = `Expires: ${escapeHtml(expFormatted)}`;
         }
 
         const hasGateLink = Boolean(q.doesExpire && q.qrScanUrl);
+        const isConfirming = pendingDeleteId === q.id;
+
+        const actionsHtml = currentQrView === "history"
+          ? `
+            <button type="button" class="btn btn-scarlet btn-sm" onclick="window.handleRestoreQr('${escapeHtml(q.id)}')">↺ Restore</button>
+            <button type="button" class="btn btn-danger btn-sm ${isConfirming ? "confirming" : ""}" style="margin-left: auto;" onclick="window.handlePermanentDeleteQr('${escapeHtml(q.id)}')">${isConfirming ? "Confirm?" : "Delete Forever"}</button>
+          `
+          : `
+            <button type="button" class="btn btn-scarlet btn-sm" onclick="window.handleDownloadQr('${escapeHtml(q.id)}')">⬇ PNG</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="window.startEditQr('${escapeHtml(q.id)}')">Edit</button>
+            <button type="button" class="btn btn-danger btn-sm ${isConfirming ? "confirming" : ""}" style="margin-left: auto;" onclick="window.handleDeleteQr('${escapeHtml(q.id)}')">${isConfirming ? "Confirm?" : "Delete"}</button>
+          `;
+
         return `
           <div class="qr-card">
             <div class="qr-card-top">
               <div class="qr-thumb" id="qrThumb_${escapeHtml(q.id)}" onclick="window.openQrZoom('${escapeHtml(q.id)}')" title="Click to enlarge QR code"></div>
               <div class="qr-info">
                 <div class="qr-name">${escapeHtml(q.label)}</div>
-                <a href="${escapeHtml(q.url)}" target="_blank" rel="noopener noreferrer" class="qr-url" title="Target link">${escapeHtml(q.url)}</a>
-                ${hasGateLink ? `<a href="${escapeHtml(q.qrScanUrl)}" target="_blank" rel="noopener noreferrer" class="qr-url" style="color: #ffd54f; font-size: 0.72rem;" title="Actual QR encoded link">QR: ${escapeHtml(q.qrScanUrl)}</a>` : ""}
+
+                <div class="qr-link-row">
+                  <a href="${escapeHtml(q.url)}" target="_blank" rel="noopener noreferrer" class="qr-link-btn" title="${escapeHtml(q.url)}">Target Link ↗</a>
+                  <button type="button" class="btn-icon-copy" onclick="window.handleCopyQrUrl('${escapeHtml(q.id)}')" title="Copy Target Link">${copyIconSvg}</button>
+                </div>
+
+                ${hasGateLink ? `
+                  <div class="qr-link-row">
+                    <a href="${escapeHtml(q.qrScanUrl)}" target="_blank" rel="noopener noreferrer" class="qr-link-btn qr-encoded" title="${escapeHtml(q.qrScanUrl)}">QR Link ↗</a>
+                    <button type="button" class="btn-icon-copy" onclick="window.handleCopyQrScanUrl('${escapeHtml(q.id)}')" title="Copy QR Link">${copyIconSvg}</button>
+                  </div>
+                ` : ""}
+
                 <div class="qr-meta">
                   <span>Created: ${escapeHtml(createdText)}</span>
-                  <span>${expiryLine}</span>
+                  ${deletedText && currentQrView === "history" ? `<span style="color: var(--danger-red-text);">Deleted: ${escapeHtml(deletedText)}</span>` : ""}
                 </div>
                 ${statusBadge}
               </div>
             </div>
             <div class="qr-card-actions">
-              <button type="button" class="btn btn-scarlet btn-sm" onclick="window.handleDownloadQr('${escapeHtml(q.id)}')">⬇ PNG</button>
-              ${hasGateLink ? `<button type="button" class="btn btn-outline btn-sm" onclick="window.handleCopyQrScanUrl('${escapeHtml(q.id)}')">Copy QR Link</button>` : ""}
-              <button type="button" class="btn btn-outline btn-sm" onclick="window.handleCopyQrUrl('${escapeHtml(q.id)}')">${hasGateLink ? "Copy Target" : "Copy Link"}</button>
-              <button type="button" class="btn btn-danger btn-sm" style="margin-left: auto;" onclick="window.handleDeleteQr('${escapeHtml(q.id)}')">Delete</button>
+              ${actionsHtml}
             </div>
           </div>
         `;
@@ -1402,19 +1621,16 @@
       document.getElementById("qrZoomTitle").textContent = q.label || "QR Code";
       const targetLinkEl = document.getElementById("qrZoomTargetLink");
       targetLinkEl.href = q.url;
-      targetLinkEl.textContent = q.url;
+      targetLinkEl.title = q.url;
 
       const actualRow = document.getElementById("qrZoomActualRow");
       const actualLinkEl = document.getElementById("qrZoomActualLink");
-      const btnCopyActual = document.getElementById("btnQrZoomCopyActual");
       if (hasGateLink) {
         actualRow.classList.remove("hidden");
         actualLinkEl.href = q.qrScanUrl;
-        actualLinkEl.textContent = q.qrScanUrl;
-        btnCopyActual.classList.remove("hidden");
+        actualLinkEl.title = q.qrScanUrl;
       } else {
         actualRow.classList.add("hidden");
-        btnCopyActual.classList.add("hidden");
       }
 
       const wrap = document.getElementById("qrZoomCanvasWrap");
@@ -1475,16 +1691,107 @@
 
     window.handleDeleteQr = async (id) => {
       const q = savedQrs.find(item => item.id === id);
-      if (!q || !confirm(`Delete QR code "${q.label}"?`)) return;
+      if (!q) return;
+
+      if (pendingDeleteId !== id) {
+        pendingDeleteId = id;
+        if (pendingDeleteTimer) clearTimeout(pendingDeleteTimer);
+        pendingDeleteTimer = setTimeout(() => {
+          pendingDeleteId = null;
+          renderQrGrid();
+        }, 3500);
+        renderQrGrid();
+        return;
+      }
+
+      pendingDeleteId = null;
+      if (pendingDeleteTimer) clearTimeout(pendingDeleteTimer);
+
       try {
-        await deleteDoc(doc(db, "submissions", id));
-        showToast(`Deleted "${q.label}"`, "info");
-        await loadQrCodes();
+        const deletedAtIso = new Date().toISOString();
+        await updateDoc(doc(db, "submissions", id), {
+          deleted: true,
+          deletedAtIso
+        });
+        q.deleted = true;
+        q.deletedAtIso = deletedAtIso;
+        renderQrGrid();
+
+        showToast(`Deleted "${q.label}"`, "info", async () => {
+          await window.handleRestoreQr(id);
+        });
       } catch (err) {
         console.error("Delete QR error:", err);
         showToast("Error deleting QR code", "error");
       }
     };
+
+    window.handleRestoreQr = async (id) => {
+      const q = savedQrs.find(item => item.id === id);
+      if (!q) return;
+      try {
+        await updateDoc(doc(db, "submissions", id), {
+          deleted: false,
+          deletedAtIso: null
+        });
+        q.deleted = false;
+        q.deletedAtIso = null;
+
+        currentQrView = "active";
+        document.querySelectorAll("[data-qr-view]").forEach(b => {
+          b.classList.toggle("active", b.getAttribute("data-qr-view") === "active");
+        });
+        renderQrGrid();
+
+        showToast(`Restored "${q.label}"`, "success", {
+          label: "Edit QR",
+          clickToastToo: true,
+          onClick: () => window.startEditQr(id)
+        });
+      } catch (err) {
+        console.error("Restore QR error:", err);
+        showToast("Error restoring QR code", "error");
+      }
+    };
+
+    window.handlePermanentDeleteQr = async (id) => {
+      const q = savedQrs.find(item => item.id === id);
+      if (!q) return;
+
+      if (pendingDeleteId !== id) {
+        pendingDeleteId = id;
+        if (pendingDeleteTimer) clearTimeout(pendingDeleteTimer);
+        pendingDeleteTimer = setTimeout(() => {
+          pendingDeleteId = null;
+          renderQrGrid();
+        }, 3500);
+        renderQrGrid();
+        return;
+      }
+
+      pendingDeleteId = null;
+      if (pendingDeleteTimer) clearTimeout(pendingDeleteTimer);
+
+      try {
+        await deleteDoc(doc(db, "submissions", id));
+        savedQrs = savedQrs.filter(item => item.id !== id);
+        showToast(`Permanently deleted "${q.label}"`, "info");
+        renderQrGrid();
+      } catch (err) {
+        console.error("Permanent delete QR error:", err);
+        showToast("Error deleting QR code", "error");
+      }
+    };
+
+    document.querySelectorAll("[data-qr-view]").forEach(tabBtn => {
+      tabBtn.addEventListener("click", () => {
+        document.querySelectorAll("[data-qr-view]").forEach(b => b.classList.remove("active"));
+        tabBtn.classList.add("active");
+        currentQrView = tabBtn.getAttribute("data-qr-view");
+        pendingDeleteId = null;
+        renderQrGrid();
+      });
+    });
 
     document.getElementById("qrSearchInput").addEventListener("input", renderQrGrid);
     document.getElementById("btnRefreshQrs").addEventListener("click", loadQrCodes);

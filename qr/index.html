@@ -151,6 +151,10 @@
           showBlocked("Invalid", "Invalid QR Code", "This QR code does not point to a valid destination.");
           return;
         }
+        if (data.deleted) {
+          showBlocked("Disabled", "QR Code Disabled", "This QR code has been deleted or disabled by an admin.");
+          return;
+        }
 
         if (data.doesExpire && data.expiresAt) {
           const expTime = new Date(data.expiresAt).getTime();
